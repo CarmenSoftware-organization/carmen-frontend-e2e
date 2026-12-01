@@ -11,7 +11,7 @@ _Generated from `tests/912-period-close-start-gate.spec.ts` annotations. Edit an
 
 | TC | Title | Priority | Test Type |
 | --- | --- | --- | --- |
-| TC-PE-420001 | GRN ร่าง (เลข draft-…) ลงวันที่ในงวดขวาง Start Period Close แล้ว Void ได้ | High | Negative |
+| TC-PE-420001 | GRN ร่าง (เลข DRAFT-…) ลงวันที่ในงวดขวาง Start Period Close แล้ว Void ได้ | High | Negative |
 | TC-PE-420002 | GRN บันทึกแล้ว (saved) ของสินค้า P1 ลงวันที่ในงวดขวาง Start Period Close แล้ว Void ได้ | High | Negative |
 | TC-PE-420003 | Stock In ร่างลงวันที่ในงวดขวาง Start Period Close แล้ว Void ได้ | High | Negative |
 | TC-PE-420004 | Stock Out ร่างลงวันที่ในงวดขวาง Start Period Close แล้ว Void ได้ | High | Negative |
@@ -21,7 +21,7 @@ _Generated from `tests/912-period-close-start-gate.spec.ts` annotations. Edit an
 
 ---
 
-## TC-PE-420001 — GRN ร่าง (เลข draft-…) ลงวันที่ในงวดขวาง Start Period Close แล้ว Void ได้
+## TC-PE-420001 — GRN ร่าง (เลข DRAFT-…) ลงวันที่ในงวดขวาง Start Period Close แล้ว Void ได้
 
 > **As a** any authenticated user, **I want** this Period Close Start Gate behavior verified, **so that** the feature works as expected.
 <!-- TODO: refine narrative -->
@@ -43,7 +43,7 @@ Login เป็น Admin (gmail); งวดปัจจุบันของ BU 
 
 **Expected**
 
-start_blocking.grn = 1 ก่อนกด; Start ถูกปฏิเสธ 422 และ dialog ลิสต์เลข draft-… ของใบนั้น; หลัง Void start_blocking.total = 0
+start_blocking.grn = 1 ก่อนกด; Start ถูกปฏิเสธ 422 และ dialog ลิสต์เลข DRAFT-… ของใบนั้น; หลัง Void start_blocking.total = 0
 
 > _Note: เดิม 1.1 (_movement_play specs/10-case1-start) · ทับซ้อน TC-PE-310002 (GRN ที่ยังไม่ post ขวางการปิด — ข้อนั้น skip เพราะเป็น backend only) · ผ่านแล้วในรอบก่อน → test.skip ไม่สร้างใบซ้ำ_
 
@@ -210,4 +210,4 @@ TC-PE-420003 / 420004 / 420005 รันแล้วในงวดเดีย�
 ---
 
 
-<sub>Last regenerated: 2026-11-24 · git 60aa365</sub>
+<sub>Last regenerated: 2026-11-25 · git 3ad5b1e</sub>
