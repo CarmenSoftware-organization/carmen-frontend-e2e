@@ -416,7 +416,7 @@ URL เปลี่ยนเป็น /procurement/purchase-request/new แล�
 
 **Expected**
 
-URL เปลี่ยนเป็น /purchase-request/<id> (ไม่ใช่ /new) และหน้ารายละเอียดแสดงเลขเอกสารร่างที่ระบบออกให้ (รูปแบบ draft-N) พร้อมสถานะ DRAFT
+URL เปลี่ยนเป็น /purchase-request/<id> (ไม่ใช่ /new) และหน้ารายละเอียดแสดงเลขเอกสารร่างที่ระบบออกให้ (รูปแบบ DRAFT-NNNNNNNN) พร้อมสถานะ DRAFT
 
 ---
 
@@ -958,4 +958,4 @@ PR ถูกสร้าง (detail URL พร้อม ref), แก้ไขแ
 ---
 
 
-<sub>Last regenerated: 2026-11-24 · git f462816</sub>
+<sub>Last regenerated: 2026-11-25 · git 3ad5b1e</sub>

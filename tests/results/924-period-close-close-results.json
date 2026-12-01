@@ -1,0 +1,36 @@
+[
+  {
+    "seq": 1,
+    "testId": "TC-PE-540001",
+    "title": "TC-PE-540001 กด Close Period จริงแล้วงวดปัจจุบันเลื่อนเป็นงวดถัดไป และยอดยกไปตรงกับยอดคงเหลือ ณ สิ้นงวดทุกคลังและสินค้า",
+    "status": "Pass",
+    "duration": 14089,
+    "error": "",
+    "runDate": "2026-11-24T08:33:06.842Z",
+    "screenshot": "screenshots/TC-PE-540001.png",
+    "video": "videos/TC-PE-540001.webm",
+    "preconditions": "Login เป็น Admin (gmail) บน BU ของ scenario; E2E_PERIOD_BU, E2E_DB_URL ตั้งไว้ และงวด active ของ TEST BU = งวดของ scenario; TC-PE-520004 ผ่านแล้ว (can_close = true, ปุ่ม Close Period กดได้) — หรือปิดงวดไปแล้วจากรอบก่อนและมี bf-before-close.json ในโฟลเดอร์หลักฐาน",
+    "steps": "1. ถ้างวดที่ทดสอบยังเป็นงวดปัจจุบัน: ตรวจ can_close แล้วเก็บยอดที่คาดว่าจะยกไปลง bf-before-close.json (FIFO: ยอดคงเหลือ at_period ไม่เกินงวด · AVG: สูตร processAverageClose)\n2. Period End → Review → กด Close Period → ยืนยันใน dialog \"Close this period?\" รอ POST /period-ends\n3. อ่าน /period-ends/current และเปิดหน้า Period End\n4. เทียบยอดที่เก็บไว้กับ layer open_period ของงวดถัดไป ทีละคลัง/สินค้า",
+    "expected": "2.10: POST /period-ends ตอบสำเร็จ และ /period-ends/current = งวดถัดไป · 2.11: มีรายการที่คาดอย่างน้อยหนึ่งรายการ ทุกคลัง/สินค้าจำนวนและมูลค่าตรงกัน (AVG ต้นทุนต่อหน่วย = ค่าเฉลี่ยงวดด้วย) และไม่มีรายการ open_period เกินมา",
+    "priority": "High",
+    "testType": "Happy Path",
+    "note": "[IRREVERSIBLE] ปิดงวดจริง ย้อนไม่ได้ — skip ถ้างวด active ของ BU ไม่ใช่งวดของ scenario · รันซ้ำหลังปิดแล้วไม่กดซ้ำ ตรวจอย่างเดียว · เดิม 2.10 + 2.11 (_movement_play specs/50-close) · snapshot bf-before-close.json อยู่ใต้ EVIDENCE_DIR เหมือนต้นฉบับ · ต้นฉบับ 2.11 บันทึก FAIL แต่ assert แค่ว่ามีรายการ — port assert ไม่มีรายการไม่ตรงและไม่มีรายการเกินมา · 2.11 เคย FAIL ใน period09 (2026-10-01, BU เดิม) — รอบ p10-r3 / p11-r4 / avg2607-r4 (2026-10-02) PASS จึงไม่ใช่บั๊กที่รู้อยู่ · ซ้อนกับ TC-PE-040001 ใน 900-period-end ซึ่งเป็น skip ว่าง · ขัดกับ gap TC-PE-040104 (docs/test-cases/gaps/900-period-end-gap.md) ที่คาดว่าหลังปิดการ์ดงวดแสดงป้าย Closed และปุ่มถูก disable — ต้นฉบับ assert ว่า /period-ends/current เลื่อนเป็นงวดถัดไป (หลักฐานทุกรอบ: งวดปัจจุบันเลื่อน หน้า Period End แสดงงวดใหม่) port คงตามต้นฉบับ ต้องตกลงว่าแบบไหนถูกแล้วแก้ฝั่งใดฝั่งหนึ่ง"
+  },
+  {
+    "seq": 2,
+    "testId": "TC-PE-540002",
+    "title": "TC-PE-540002 ใบรับและ Stock In ของงวดหน้าที่พักไว้ลงสต๊อกหลังแถวยกยอดตอนปิดงวด (#719 · AVG)",
+    "status": "Pass",
+    "duration": 1836,
+    "error": "",
+    "runDate": "2026-11-24T08:33:08.687Z",
+    "screenshot": "screenshots/TC-PE-540002.png",
+    "video": "videos/TC-PE-540002.webm",
+    "preconditions": "scenario ต้นทุนเฉลี่ย (AVG) เท่านั้น; ปิดงวดที่ทดสอบแล้ว (TC-PE-540001) — งวดปัจจุบัน = งวดถัดไป; state.json มี GRN งวดหน้า (keys.nextGrn) และ siNextHeld ที่สร้างไว้ก่อนเริ่มนับ; E2E_DB_URL ตั้งไว้",
+    "steps": "1. อ่านเวลาที่เกิดแถวยกยอด (open_period) ล่าสุดของงวดถัดไป\n2. ต่อเอกสารที่พักไว้ (GRN งวดหน้า และ Stock In งวดหน้า): อ่าน cost layer ของใบนั้น — จำนวนแถว งวด ราคา และเวลาที่เกิด",
+    "expected": "พบเอกสารที่พักไว้ครบสองใบ · ทั้งสองใบมี cost layer แล้ว ลงงวดถัดไปเท่านั้น และเกิดไม่ก่อนแถวยกยอดล่าสุดของงวดถัดไป",
+    "priority": "Medium",
+    "testType": "Functional",
+    "note": "เดิม 5.5 (_movement_play specs/50-close) · กติกา #719 (PR #715 · #718 · #719) · อ่านอย่างเดียว — skip เองถ้าไม่ใช่ AVG หรือยังไม่ได้ปิดงวด · รอบล่าสุด avg2607-r4 (2026-10-02) PASS"
+  }
+]

@@ -65,7 +65,7 @@ Login เป็น Admin (gmail); งวดปัจจุบันของ BU 
 
 **Expected**
 
-GRN มีสถานะ draft (เลข draft-…) — ใบนี้ต้องไม่ขวาง Start ของงวดนี้ (ตรวจใน TC-PE-440007)
+GRN มีสถานะ draft (เลข DRAFT-…) — ใบนี้ต้องไม่ขวาง Start ของงวดนี้ (ตรวจใน TC-PE-440007)
 
 > _Note: เดิม 2.1b (_movement_play specs/20-case2) · ชนิดเดียวกับ 1.1 แต่อยู่งวดหน้า · ต้นฉบับบันทึก PASS/FAIL โดยไม่ assert — พอร์ต assert สถานะ draft · รอบถัดไป 910 (preCleanAuto) จะลบใบนี้ทิ้ง_
 
@@ -196,4 +196,4 @@ can_start_counting = true และ start_blocking.total = 0; ปุ่ม Start
 ---
 
 
-<sub>Last regenerated: 2026-11-24 · git 60aa365</sub>
+<sub>Last regenerated: 2026-11-25 · git 3ad5b1e</sub>

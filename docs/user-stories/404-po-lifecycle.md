@@ -136,11 +136,11 @@ Login เป็น carmensoftware.dev+purchase@gmail.com; BU BU-GR2VYNKQ; workfl
 
 **Expected**
 
-คำขอ submit ตอบ < 300; หลังบ้าน po_status = in_progress, po_no ไม่ขึ้นต้นด้วย draft และ workflow_current_stage = FC Approval
+คำขอ submit ตอบ < 300; หลังบ้าน po_status = in_progress, po_no เปลี่ยนจาก DRAFT-xxxxxxxx เป็นเลข PO จริง (ไม่ขึ้นต้นด้วย draft) และ workflow_current_stage = FC Approval
 
 > _Note: เดิม PO.5 · TC-PO-060405/060901 ตรวจแค่ URL_
 
 ---
 
 
-<sub>Last regenerated: 2026-11-24 · git f462816</sub>
+<sub>Last regenerated: 2026-11-25 · git 3ad5b1e</sub>
