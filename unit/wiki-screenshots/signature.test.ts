@@ -109,6 +109,13 @@ describe("decideOutcome", () => {
     expect(decideOutcome(["We can't find that page"], []).outcome).toBe("not-found");
   });
 
+  // Since FE 4673a237 (2026-11-13) the 404 page renders inside the shell with
+  // this heading; the probe recorded it as "ok" and capture saved 404 shots.
+  it("recognises the in-shell 404 page by its heading", () => {
+    expect(decideOutcome(["This address doesn't lead to a page"], []).outcome).toBe("not-found");
+    expect(decideOutcome(["This address doesn’t lead to a page"], []).outcome).toBe("not-found");
+  });
+
   it("recognises the profile-gate failure heading", () => {
     expect(decideOutcome(["Couldn't load your profile"], []).outcome).toBe("error");
   });
