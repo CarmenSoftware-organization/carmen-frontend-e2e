@@ -112,18 +112,14 @@ export const SHOTS: ShotSpec[] = [
   { path: "/store-operation/wastage-reporting", module: "wastage-reporting", slug: "index", wikiTarget: "inventory-adjustment/wastage-reporting" },
   // TODO: set seedId
   { path: "/store-operation/wastage-reporting/:id", module: "wastage-reporting", slug: "detail" },
-  { path: "/store-operation/wastage-reporting/new", module: "wastage-reporting", slug: "new" },
   { path: "/system-admin", module: "system-admin", slug: "index", wikiTarget: "system-config/index" },
   { path: "/system-admin/activity-log", module: "activity-log", slug: "index", wikiTarget: "reporting-audit/activity" },
-  { path: "/system-admin/config-email", module: "config-email", slug: "index" },
-  { path: "/system-admin/dashboard-dataset", module: "dashboard-dataset", slug: "index", wikiTarget: ["system-config/dashboard-dataset", "reporting-audit/widget"] },
   { path: "/system-admin/document", module: "document", slug: "index", wikiTarget: ["system-config/document", "reporting-audit/attachment"] },
   { path: "/system-admin/notification-template", module: "notification-template", slug: "index" },
   // TODO: set seedId
   { path: "/system-admin/notification-template/:id", module: "notification-template", slug: "detail" },
   { path: "/system-admin/notification-template/new", module: "notification-template", slug: "new" },
   { path: "/system-admin/inventory-period", module: "inventory-period", slug: "index", wikiTarget: "system-config/period" },
-  { path: "/system-admin/query-dataset", module: "query-dataset", slug: "index" },
   { path: "/system-admin/role", module: "role", slug: "index", wikiTarget: "access-control/application-role" },
   // TODO: set seedId
   { path: "/system-admin/role/:id", module: "role", slug: "detail", wikiTarget: ["access-control/application-role-detail", "access-control/permission"] },

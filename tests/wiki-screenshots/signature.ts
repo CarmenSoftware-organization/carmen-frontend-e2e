@@ -119,7 +119,7 @@ const OUTCOME_PATTERNS: ReadonlyArray<readonly [ScreenOutcome, RegExp]> = [
   ["denied", /permission denied|access denied|forbidden|not authorized|\b403\b/i],
   [
     "not-found",
-    /not found|can'?t find that page|couldn'?t find what you were looking for|\b404\b/i,
+    /not found|can'?t find that page|couldn'?t find what you were looking for|doesn['’]?t lead to a page|\b404\b/i,
   ],
   ["error", /something went wrong|unexpected error|couldn'?t load your profile/i],
 ];
