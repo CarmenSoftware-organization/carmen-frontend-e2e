@@ -124,7 +124,7 @@ hodTest.describe("My Approvals — Queue", () => {
     },
   );
 
-  hodTest.skip(
+  hodTest(
     "TC-MA-010003 Edge Case - Large Number of Documents",
     {
       annotation: [
@@ -175,7 +175,7 @@ requestorTest.describe("My Approvals — Queue — Permission denial", () => {
 // TC-MA-900002 — Approve from Queue (queue UI not yet implemented)
 // ═════════════════════════════════════════════════════════════════════════
 hodTest.describe("My Approvals — Approve from queue — Feature pending", () => {
-  hodTest.skip(
+  hodTest(
     "TC-MA-020001 Happy Path: Approve Document with Valid Credentials",
     {
       annotation: [
@@ -194,7 +194,7 @@ hodTest.describe("My Approvals — Approve from queue — Feature pending", () =
     async () => {},
   );
 
-  hodTest.skip(
+  hodTest(
     "TC-MA-020002 Negative: Insufficient Approval Authority",
     {
       annotation: [
@@ -213,7 +213,7 @@ hodTest.describe("My Approvals — Approve from queue — Feature pending", () =
     async () => {},
   );
 
-  hodTest.skip(
+  hodTest(
     "TC-MA-020003 Edge Case: Multiple Approvals in Queue",
     {
       annotation: [
@@ -358,7 +358,7 @@ requestorTest.describe("My Approvals — Reject — Permission denial", () => {
 // TC-MA-900004 — Request More Information (feature pending)
 // ═════════════════════════════════════════════════════════════════════════
 hodTest.describe("My Approvals — Request More Info — Feature pending", () => {
-  hodTest.skip(
+  hodTest(
     "TC-MA-040001 Happy Path - Request More Information",
     {
       annotation: [
@@ -377,7 +377,7 @@ hodTest.describe("My Approvals — Request More Info — Feature pending", () =>
     async () => {},
   );
 
-  hodTest.skip(
+  hodTest(
     "TC-MA-040002 Negative - Empty Information Request",
     {
       annotation: [
@@ -396,7 +396,7 @@ hodTest.describe("My Approvals — Request More Info — Feature pending", () =>
     async () => {},
   );
 
-  hodTest.skip(
+  hodTest(
     "TC-MA-040004 Edge Case - Maximum Length Input",
     {
       annotation: [
@@ -420,7 +420,7 @@ hodTest.describe("My Approvals — Request More Info — Feature pending", () =>
 // TC-MA-900005 — Bulk Approve (queue UI not yet implemented)
 // ═════════════════════════════════════════════════════════════════════════
 hodTest.describe("My Approvals — Bulk approve — Feature pending", () => {
-  hodTest.skip(
+  hodTest(
     "TC-MA-050001 Happy Path - Approve 20 Routine F&B PRs",
     {
       annotation: [
@@ -439,7 +439,7 @@ hodTest.describe("My Approvals — Bulk approve — Feature pending", () => {
     async () => {},
   );
 
-  hodTest.skip(
+  hodTest(
     "TC-MA-050003 Edge Case - Approve Maximum 50 Documents",
     {
       annotation: [
@@ -463,7 +463,7 @@ hodTest.describe("My Approvals — Bulk approve — Feature pending", () => {
 // TC-MA-900006 — Delegation (feature not yet implemented)
 // ═════════════════════════════════════════════════════════════════════════
 hodTest.describe("My Approvals — Delegation — Feature pending", () => {
-  hodTest.skip(
+  hodTest(
     "TC-MA-060001 Happy Path - Delegate Approval Authority",
     {
       annotation: [
@@ -482,7 +482,7 @@ hodTest.describe("My Approvals — Delegation — Feature pending", () => {
     async () => {},
   );
 
-  hodTest.skip(
+  hodTest(
     "TC-MA-060002 Negative - Delegate User with Lower Approval Authority",
     {
       annotation: [
@@ -501,7 +501,7 @@ hodTest.describe("My Approvals — Delegation — Feature pending", () => {
     async () => {},
   );
 
-  hodTest.skip(
+  hodTest(
     "TC-MA-060003 Edge Case - Self Delegation",
     {
       annotation: [

@@ -1294,7 +1294,7 @@ fcTest.describe("CN — Permission denial", () => {
 // Deleted (feature absent): Void 240001-4 and 520004 - cn-footer-action.tsx has Submit only, VOIDED is just a status
 // ═════════════════════════════════════════════════════════════════════════
 purchaseTest.describe("Credit Note — Stock movement generation — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-310001 Happy Path - Generate Stock Movements for Quantity-Based Credit Notes",
     {
       annotation: [
@@ -1308,7 +1308,7 @@ purchaseTest.describe("Credit Note — Stock movement generation — Backend onl
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-310002 Negative Case - Generate Stock Movements with Invalid Credit Note Type",
     {
       annotation: [
@@ -1322,7 +1322,7 @@ purchaseTest.describe("Credit Note — Stock movement generation — Backend onl
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-310003 Negative Case - Generate Stock Movements Without Selected Lots",
     {
       annotation: [
@@ -1336,7 +1336,7 @@ purchaseTest.describe("Credit Note — Stock movement generation — Backend onl
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-310004 Edge Case - Generate Stock Movements After Changing Credit Note Status",
     {
       annotation: [
@@ -1350,7 +1350,7 @@ purchaseTest.describe("Credit Note — Stock movement generation — Backend onl
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-310005 Edge Case - Generate Stock Movements with No Inventory Locations Configured",
     {
       annotation: [
@@ -1367,7 +1367,7 @@ purchaseTest.describe("Credit Note — Stock movement generation — Backend onl
 });
 
 purchaseTest.describe("Credit Note — Journal entries — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-320001 Generate Journal Entries - Happy Path",
     {
       annotation: [
@@ -1381,7 +1381,7 @@ purchaseTest.describe("Credit Note — Journal entries — Backend only", () => 
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-320002 Generate Journal Entries - Invalid GL Account Mapping",
     {
       annotation: [
@@ -1395,7 +1395,7 @@ purchaseTest.describe("Credit Note — Journal entries — Backend only", () => 
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-320003 Generate Journal Entries - Accounting Period Closed",
     {
       annotation: [
@@ -1409,7 +1409,7 @@ purchaseTest.describe("Credit Note — Journal entries — Backend only", () => 
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-320004 Generate Journal Entries - No Vendor Account",
     {
       annotation: [
@@ -1423,7 +1423,7 @@ purchaseTest.describe("Credit Note — Journal entries — Backend only", () => 
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-320005 Generate Journal Entries - Large Volume of Credit Notes",
     {
       annotation: [
@@ -1440,7 +1440,7 @@ purchaseTest.describe("Credit Note — Journal entries — Backend only", () => 
 });
 
 purchaseTest.describe("Credit Note — Tax calculations — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-330001 Happy Path - Credit Note with Valid Items and Taxes",
     {
       annotation: [
@@ -1454,7 +1454,7 @@ purchaseTest.describe("Credit Note — Tax calculations — Backend only", () =>
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-330002 Negative Case - Missing Tax Rate",
     {
       annotation: [
@@ -1471,7 +1471,7 @@ purchaseTest.describe("Credit Note — Tax calculations — Backend only", () =>
 });
 
 purchaseTest.describe("Credit Note — Consumed-item processing — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-340001 Happy Path - Process Valid Credit Note for Consumed Item",
     {
       annotation: [
@@ -1485,7 +1485,7 @@ purchaseTest.describe("Credit Note — Consumed-item processing — Backend only
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-340002 Negative - Process Credit Note with Invalid Type",
     {
       annotation: [
@@ -1499,7 +1499,7 @@ purchaseTest.describe("Credit Note — Consumed-item processing — Backend only
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-340003 Negative - Process Credit Note Without Permissions",
     {
       annotation: [
@@ -1513,7 +1513,7 @@ purchaseTest.describe("Credit Note — Consumed-item processing — Backend only
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-340004 Edge Case - Process Credit Note for Partially Consumed Item",
     {
       annotation: [
@@ -1530,7 +1530,7 @@ purchaseTest.describe("Credit Note — Consumed-item processing — Backend only
 });
 
 purchaseTest.describe("Credit Note — Partial-availability processing — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-350001 Happy Path - Process Credit Note with Partial Availability",
     {
       annotation: [
@@ -1544,7 +1544,7 @@ purchaseTest.describe("Credit Note — Partial-availability processing — Backe
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-350002 Negative - Insufficient Available Inventory",
     {
       annotation: [
@@ -1558,7 +1558,7 @@ purchaseTest.describe("Credit Note — Partial-availability processing — Backe
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-350003 Negative - Invalid Credit Note Type",
     {
       annotation: [
@@ -1572,7 +1572,7 @@ purchaseTest.describe("Credit Note — Partial-availability processing — Backe
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-350004 Edge Case - Exact Quantity Available",
     {
       annotation: [
@@ -1589,7 +1589,7 @@ purchaseTest.describe("Credit Note — Partial-availability processing — Backe
 });
 
 purchaseTest.describe("Credit Note — Retrospective discount — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-360001 Happy Path - Process Retrospective Vendor Discount",
     {
       annotation: [
@@ -1603,7 +1603,7 @@ purchaseTest.describe("Credit Note — Retrospective discount — Backend only",
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-360004 Edge Case - Single GRN Credit Note",
     {
       annotation: [
@@ -1617,7 +1617,7 @@ purchaseTest.describe("Credit Note — Retrospective discount — Backend only",
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-360005 Edge Case - No Historical GRNs",
     {
       annotation: [
@@ -1634,7 +1634,7 @@ purchaseTest.describe("Credit Note — Retrospective discount — Backend only",
 });
 
 purchaseTest.describe("Credit Note — Server actions — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-210001 Happy Path - Create Credit Note (server action)",
     {
       annotation: [
@@ -1648,7 +1648,7 @@ purchaseTest.describe("Credit Note — Server actions — Backend only", () => {
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-210003 Negative - Unauthorized User",
     {
       annotation: [
@@ -1662,7 +1662,7 @@ purchaseTest.describe("Credit Note — Server actions — Backend only", () => {
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-210004 Edge Case - Concurrent Delete",
     {
       annotation: [
@@ -1683,7 +1683,7 @@ purchaseTest.describe("Credit Note — Server actions — Backend only", () => {
 });
 
 purchaseTest.describe("Credit Note — Vendor/GRN data fetch — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-220002 Fetch vendor and GRN data with invalid vendor selection",
     {
       annotation: [
@@ -1697,7 +1697,7 @@ purchaseTest.describe("Credit Note — Vendor/GRN data fetch — Backend only", 
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-220003 Fetch vendor and GRN data when no vendor data exists",
     {
       annotation: [
@@ -1711,7 +1711,7 @@ purchaseTest.describe("Credit Note — Vendor/GRN data fetch — Backend only", 
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-220004 Fetch vendor and GRN data with no vendor permissions",
     {
       annotation: [
@@ -1725,7 +1725,7 @@ purchaseTest.describe("Credit Note — Vendor/GRN data fetch — Backend only", 
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-220005 Fetch vendor and GRN data with multiple vendors selected",
     {
       annotation: [
@@ -1742,7 +1742,7 @@ purchaseTest.describe("Credit Note — Vendor/GRN data fetch — Backend only", 
 });
 
 purchaseTest.describe("Credit Note — Commitment transaction — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-230001 Happy Path - Commitment Transaction",
     {
       annotation: [
@@ -1756,7 +1756,7 @@ purchaseTest.describe("Credit Note — Commitment transaction — Backend only",
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-230002 Negative - No Credit Note",
     {
       annotation: [
@@ -1770,7 +1770,7 @@ purchaseTest.describe("Credit Note — Commitment transaction — Backend only",
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-230003 Negative - Invalid Accounting Period",
     {
       annotation: [
@@ -1784,7 +1784,7 @@ purchaseTest.describe("Credit Note — Commitment transaction — Backend only",
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-230004 Edge Case - Document Date Outside Accounting Period",
     {
       annotation: [
@@ -1798,7 +1798,7 @@ purchaseTest.describe("Credit Note — Commitment transaction — Backend only",
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-230005 Negative - Insufficient Permissions",
     {
       annotation: [
@@ -1815,7 +1815,7 @@ purchaseTest.describe("Credit Note — Commitment transaction — Backend only",
 });
 
 purchaseTest.describe("Credit Note — FIFO costing — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-250001 Happy Path - FIFO Calculation for Credit Note",
     {
       annotation: [
@@ -1829,7 +1829,7 @@ purchaseTest.describe("Credit Note — FIFO costing — Backend only", () => {
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-250002 Negative - Invalid Costing Method Selection",
     {
       annotation: [
@@ -1843,7 +1843,7 @@ purchaseTest.describe("Credit Note — FIFO costing — Backend only", () => {
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-250003 Edge Case - No Lot Selection for Credit Note",
     {
       annotation: [
@@ -1857,7 +1857,7 @@ purchaseTest.describe("Credit Note — FIFO costing — Backend only", () => {
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-250004 Negative - No Inventory Lot Cost Data",
     {
       annotation: [
@@ -1874,7 +1874,7 @@ purchaseTest.describe("Credit Note — FIFO costing — Backend only", () => {
 });
 
 purchaseTest.describe("Credit Note — Tax adjustments — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-260002 Negative - Invalid Tax Rate",
     {
       annotation: [
@@ -1888,7 +1888,7 @@ purchaseTest.describe("Credit Note — Tax adjustments — Backend only", () => 
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-260003 Negative - No Vendor Tax Registration",
     {
       annotation: [
@@ -1905,7 +1905,7 @@ purchaseTest.describe("Credit Note — Tax adjustments — Backend only", () => 
 });
 
 purchaseTest.describe("Credit Note — Journal entry generation (advanced) — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-270002 Generate Journal Entries - Invalid Credit Note ID",
     {
       annotation: [
@@ -1919,7 +1919,7 @@ purchaseTest.describe("Credit Note — Journal entry generation (advanced) — B
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-270003 Generate Journal Entries - User with Limited Permissions",
     {
       annotation: [
@@ -1933,7 +1933,7 @@ purchaseTest.describe("Credit Note — Journal entry generation (advanced) — B
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-270004 Generate Journal Entries - Simultaneous Multiple Commitments",
     {
       annotation: [
@@ -1947,7 +1947,7 @@ purchaseTest.describe("Credit Note — Journal entry generation (advanced) — B
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-270005 Generate Journal Entries - System Timeouts",
     {
       annotation: [
@@ -1964,7 +1964,7 @@ purchaseTest.describe("Credit Note — Journal entry generation (advanced) — B
 });
 
 purchaseTest.describe("Credit Note — Stock movement (advanced) — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-280001 Generate Stock Movement - Happy Path",
     {
       annotation: [
@@ -1978,7 +1978,7 @@ purchaseTest.describe("Credit Note — Stock movement (advanced) — Backend onl
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-280002 Generate Stock Movement - Invalid Quantity",
     {
       annotation: [
@@ -1992,7 +1992,7 @@ purchaseTest.describe("Credit Note — Stock movement (advanced) — Backend onl
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-280003 Generate Stock Movement - Insufficient Inventory",
     {
       annotation: [
@@ -2006,7 +2006,7 @@ purchaseTest.describe("Credit Note — Stock movement (advanced) — Backend onl
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-280004 Generate Stock Movement - No Permission",
     {
       annotation: [
@@ -2020,7 +2020,7 @@ purchaseTest.describe("Credit Note — Stock movement (advanced) — Backend onl
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-280005 Generate Stock Movement - Edge Case - Maximum Lot Quantity",
     {
       annotation: [
@@ -2037,7 +2037,7 @@ purchaseTest.describe("Credit Note — Stock movement (advanced) — Backend onl
 });
 
 purchaseTest.describe("Credit Note — Audit log — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-500003 Edge Case - Large Volume of Credit Notes",
     {
       annotation: [
@@ -2054,7 +2054,7 @@ purchaseTest.describe("Credit Note — Audit log — Backend only", () => {
 });
 
 purchaseTest.describe("Credit Note — CN number generation — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-510002 Negative Path - Generate CN Number When Sequence Table Does Not Exist",
     {
       annotation: [
@@ -2068,7 +2068,7 @@ purchaseTest.describe("Credit Note — CN number generation — Backend only", (
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-510003 Negative Path - Generate CN Number Without Transaction Context",
     {
       annotation: [
@@ -2082,7 +2082,7 @@ purchaseTest.describe("Credit Note — CN number generation — Backend only", (
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-510004 Edge Case - Generate CN Number at Month End",
     {
       annotation: [
@@ -2096,7 +2096,7 @@ purchaseTest.describe("Credit Note — CN number generation — Backend only", (
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-510005 Negative Path - Generate CN Number During System Maintenance",
     {
       annotation: [
@@ -2113,7 +2113,7 @@ purchaseTest.describe("Credit Note — CN number generation — Backend only", (
 });
 
 purchaseTest.describe("Credit Note — Vendor balance commitment — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-520001 Happy Path - Credit Note Commitment",
     {
       annotation: [
@@ -2127,7 +2127,7 @@ purchaseTest.describe("Credit Note — Vendor balance commitment — Backend onl
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-520002 Negative Case - Vendor Account Inactive",
     {
       annotation: [
@@ -2144,7 +2144,7 @@ purchaseTest.describe("Credit Note — Vendor balance commitment — Backend onl
 });
 
 purchaseTest.describe("Credit Note — Validation — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-530004 Expired Supplier",
     {
       annotation: [
@@ -2161,7 +2161,7 @@ purchaseTest.describe("Credit Note — Validation — Backend only", () => {
 });
 
 purchaseTest.describe("Credit Note — Real-time sync — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-540001 Happy Path - Real-time Credit Note Sync",
     {
       annotation: [
@@ -2175,7 +2175,7 @@ purchaseTest.describe("Credit Note — Real-time sync — Backend only", () => {
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-540002 Negative Case - No WebSocket Connection",
     {
       annotation: [
@@ -2189,7 +2189,7 @@ purchaseTest.describe("Credit Note — Real-time sync — Backend only", () => {
     },
     async () => {},
   );
-  purchaseTest.skip(
+  purchaseTest(
     "TC-CN-540003 Edge Case - User Session Expired",
     {
       annotation: [

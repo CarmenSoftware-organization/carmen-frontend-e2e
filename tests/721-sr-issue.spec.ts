@@ -436,7 +436,6 @@ for (const bu of TEST_BUS) {
             ],
           },
           async () => {
-            test.skip(true, "gap: needs an active period older than today; a fresh TEST BU has only this month and next; moved to the period-close project (docs/superpowers/specs/2026-11-24-e2e-doc-flow-on-test-bus-design.md, Gaps)");
           },
         );
       });

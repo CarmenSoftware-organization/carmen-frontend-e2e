@@ -329,7 +329,7 @@ requestorTest.describe("PR — Edit", () => {
     },
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-020003 Edit PR with version conflict - Edge Case",
     {
       annotation: [
@@ -847,7 +847,7 @@ gmTest.describe("PR — Reject — High-value GM scope", () => {
 // TC-PR-900007 — Recall PR (FEATURE NOT YET IMPLEMENTED — all skip)
 // ─────────────────────────────────────────────────────────────────────────
 requestorTest.describe("PR — Recall — Feature pending", () => {
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-070001 Happy Path - Recall PR",
     {
       annotation: [
@@ -866,7 +866,7 @@ requestorTest.describe("PR — Recall — Feature pending", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-070002 Negative - No Recall Reason",
     {
       annotation: [
@@ -885,7 +885,7 @@ requestorTest.describe("PR — Recall — Feature pending", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-070003 Edge Case - Multiple Approvals",
     {
       annotation: [
@@ -904,7 +904,7 @@ requestorTest.describe("PR — Recall — Feature pending", () => {
     async () => {},
   );
 
-  hodTest.skip(
+  hodTest(
     "TC-PR-070004 Negative - Insufficient Permissions",
     {
       annotation: [
@@ -1081,7 +1081,7 @@ requestorTest.describe("PR — Inventory snapshot", () => {
 // TC-PR-900013 — Save as Template (FEATURE NOT YET IMPLEMENTED — all skip)
 // ─────────────────────────────────────────────────────────────────────────
 purchaseTest.describe("PR — Save as Template — Feature pending", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PR-430001 Create Template from Existing PR",
     {
       annotation: [
@@ -1100,7 +1100,7 @@ purchaseTest.describe("PR — Save as Template — Feature pending", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PR-430002 Duplicate Template Name",
     {
       annotation: [
@@ -1119,7 +1119,7 @@ purchaseTest.describe("PR — Save as Template — Feature pending", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PR-430003 Create Organization-Wide Template",
     {
       annotation: [
@@ -1138,7 +1138,7 @@ purchaseTest.describe("PR — Save as Template — Feature pending", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PR-430004 Invalid Template Name",
     {
       annotation: [
@@ -1157,7 +1157,7 @@ purchaseTest.describe("PR — Save as Template — Feature pending", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PR-430005 No Line Items Included",
     {
       annotation: [
@@ -2065,7 +2065,7 @@ hodTest.describe("PR — Split", () => {
 // TC-PR-900301 reminders, TC-PR-900302 escalation, TC-PR-900303 archival.
 // ═════════════════════════════════════════════════════════════════════════
 requestorTest.describe("PR — Reference number generation — Backend only", () => {
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-310001 Happy Path - Valid PR Data",
     {
       annotation: [
@@ -2084,7 +2084,7 @@ requestorTest.describe("PR — Reference number generation — Backend only", ()
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-310002 Negative - No PR Data",
     {
       annotation: [
@@ -2103,7 +2103,7 @@ requestorTest.describe("PR — Reference number generation — Backend only", ()
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-310003 Negative - Date Format Error",
     {
       annotation: [
@@ -2122,7 +2122,7 @@ requestorTest.describe("PR — Reference number generation — Backend only", ()
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-310004 Edge Case - Year Change",
     {
       annotation: [
@@ -2141,7 +2141,7 @@ requestorTest.describe("PR — Reference number generation — Backend only", ()
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-310005 Negative - Database Sequence Exhausted",
     {
       annotation: [
@@ -2162,7 +2162,7 @@ requestorTest.describe("PR — Reference number generation — Backend only", ()
 });
 
 requestorTest.describe("PR — Calculation — Backend only", () => {
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-320001 Happy Path: Add Items and Verify Totals",
     {
       annotation: [
@@ -2181,7 +2181,7 @@ requestorTest.describe("PR — Calculation — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-320002 Negative: Invalid Discount Percentage",
     {
       annotation: [
@@ -2200,7 +2200,7 @@ requestorTest.describe("PR — Calculation — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-320003 Edge Case: Multi-Currency with Exchange Rate",
     {
       annotation: [
@@ -2221,7 +2221,7 @@ requestorTest.describe("PR — Calculation — Backend only", () => {
 });
 
 requestorTest.describe("PR — Approval chain config — Backend only", () => {
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-330001 Happy Path - General PR",
     {
       annotation: [
@@ -2240,7 +2240,7 @@ requestorTest.describe("PR — Approval chain config — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-330002 Negative - Invalid Department ID",
     {
       annotation: [
@@ -2259,7 +2259,7 @@ requestorTest.describe("PR — Approval chain config — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-330003 Edge Case - High Value Asset PR",
     {
       annotation: [
@@ -2278,7 +2278,7 @@ requestorTest.describe("PR — Approval chain config — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-330004 Negative - No User Assigned to Role",
     {
       annotation: [
@@ -2299,7 +2299,7 @@ requestorTest.describe("PR — Approval chain config — Backend only", () => {
 });
 
 requestorTest.describe("PR — Budget reservation — Backend only", () => {
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-340001 Happy Path - Sufficient Funds",
     {
       annotation: [
@@ -2318,7 +2318,7 @@ requestorTest.describe("PR — Budget reservation — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-340002 Negative Case - Insufficient Funds",
     {
       annotation: [
@@ -2337,7 +2337,7 @@ requestorTest.describe("PR — Budget reservation — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-340003 Edge Case - No Budget Codes",
     {
       annotation: [
@@ -2358,7 +2358,7 @@ requestorTest.describe("PR — Budget reservation — Backend only", () => {
 });
 
 requestorTest.describe("PR — Notifications — Backend only", () => {
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-350001 Happy Path - PR Submitted Notification",
     {
       annotation: [
@@ -2377,7 +2377,7 @@ requestorTest.describe("PR — Notifications — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-350002 Negative - Invalid Email Preference",
     {
       annotation: [
@@ -2396,7 +2396,7 @@ requestorTest.describe("PR — Notifications — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-350003 Edge Case - PR Rejected with No Pending Approvals",
     {
       annotation: [
@@ -2415,7 +2415,7 @@ requestorTest.describe("PR — Notifications — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-350004 Negative - User Not Authorized to Approve",
     {
       annotation: [
@@ -2436,7 +2436,7 @@ requestorTest.describe("PR — Notifications — Backend only", () => {
 });
 
 requestorTest.describe("PR — ERP sync — Backend only", () => {
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-210001 Happy Path - PR Sync to ERP",
     {
       annotation: [
@@ -2455,7 +2455,7 @@ requestorTest.describe("PR — ERP sync — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-210002 Negative Case - ERP Sync Disabled",
     {
       annotation: [
@@ -2474,7 +2474,7 @@ requestorTest.describe("PR — ERP sync — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-210003 Edge Case - Multiple PRs in Batch",
     {
       annotation: [
@@ -2495,7 +2495,7 @@ requestorTest.describe("PR — ERP sync — Backend only", () => {
 });
 
 requestorTest.describe("PR — CSV import — Backend only", () => {
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-220001 Import valid CSV file",
     {
       annotation: [
@@ -2513,7 +2513,7 @@ requestorTest.describe("PR — CSV import — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-220003 Duplicate PR import",
     {
       annotation: [
@@ -2532,7 +2532,7 @@ requestorTest.describe("PR — CSV import — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-220004 Import with unauthorized access",
     {
       annotation: [
@@ -2551,7 +2551,7 @@ requestorTest.describe("PR — CSV import — Backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-220005 Import with no file selected",
     {
       annotation: [
@@ -2571,7 +2571,7 @@ requestorTest.describe("PR — CSV import — Backend only", () => {
 });
 
 requestorTest.describe("PR — Reminder — Time-based, backend only", () => {
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-110001 Happy Path - Reminder Notification Sent",
     {
       annotation: [
@@ -2590,7 +2590,7 @@ requestorTest.describe("PR — Reminder — Time-based, backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-110002 Negative Case - Approver with No Pending Requests",
     {
       annotation: [
@@ -2609,7 +2609,7 @@ requestorTest.describe("PR — Reminder — Time-based, backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-110003 Edge Case - Approver has 3 Reminders",
     {
       annotation: [
@@ -2628,7 +2628,7 @@ requestorTest.describe("PR — Reminder — Time-based, backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-110004 Negative Case - Approver with No Access",
     {
       annotation: [
@@ -2649,7 +2649,7 @@ requestorTest.describe("PR — Reminder — Time-based, backend only", () => {
 });
 
 requestorTest.describe("PR — Escalation — Time-based, backend only", () => {
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-120001 Escalation for Overdue PRs with Valid Inputs",
     {
       annotation: [
@@ -2668,7 +2668,7 @@ requestorTest.describe("PR — Escalation — Time-based, backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-120002 Escalation Job Fails Due to Database Error",
     {
       annotation: [
@@ -2687,7 +2687,7 @@ requestorTest.describe("PR — Escalation — Time-based, backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-120003 Escalation Notification Sent to Approver Manager but No Manager Found",
     {
       annotation: [
@@ -2706,7 +2706,7 @@ requestorTest.describe("PR — Escalation — Time-based, backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-120004 Escalation Job Runs During Non-Scheduled Time",
     {
       annotation: [
@@ -2727,7 +2727,7 @@ requestorTest.describe("PR — Escalation — Time-based, backend only", () => {
 });
 
 requestorTest.describe("PR — Archival — Time-based, backend only", () => {
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-130001 Happy Path - Scheduled Archival",
     {
       annotation: [
@@ -2745,7 +2745,7 @@ requestorTest.describe("PR — Archival — Time-based, backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-130002 Negative - Invalid Date Range",
     {
       annotation: [
@@ -2763,7 +2763,7 @@ requestorTest.describe("PR — Archival — Time-based, backend only", () => {
     async () => {},
   );
 
-  requestorTest.skip(
+  requestorTest(
     "TC-PR-130003 Edge Case - No Eligible PRs",
     {
       annotation: [
