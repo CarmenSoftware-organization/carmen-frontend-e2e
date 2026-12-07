@@ -82,7 +82,7 @@ test.describe("เข้าสู่ระบบ", () => {
   }
 
   // ── TT: user without department → dialog ─────────────────────────────────
-  test.skip(
+  test(
     "TC-LOGIN-100001 TT (user ไม่มี department) login ต้องแสดง dialog แจ้งยังไม่กำหนด department",
     {
       annotation: [

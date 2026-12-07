@@ -1,4 +1,5 @@
 import { expect, type Page } from "@playwright/test";
+import { YYMM } from "./helpers/seed-doc-no";
 import { writeFileSync, mkdtempSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -134,12 +135,12 @@ purchaseTest.describe("GRN — List", () => {
     async ({ page }) => {
       const grn = new GRNPage(page);
       await grn.gotoList();
-      for (const no of ["GRN261100001", "GRN261100002", "GRN261100003", "DRAFT-00000004"]) await expect(page.getByRole("row").filter({ hasText: no })).toHaveCount(1);
-      await expect(page.getByRole("row").filter({ hasText: "GRN261100001" })).toContainText(/committed/i);
-      await expect(page.getByRole("row").filter({ hasText: "GRN261100003" })).toContainText(/saved/i);
+      for (const no of [`GRN${YYMM}00001`, `GRN${YYMM}00002`, `GRN${YYMM}00003`, "DRAFT-00000004"]) await expect(page.getByRole("row").filter({ hasText: no })).toHaveCount(1);
+      await expect(page.getByRole("row").filter({ hasText: `GRN${YYMM}00001` })).toContainText(/committed/i);
+      await expect(page.getByRole("row").filter({ hasText: `GRN${YYMM}00003` })).toContainText(/saved/i);
       await expect(page.getByRole("row").filter({ hasText: "DRAFT-00000004" })).toContainText(/draft/i);
       const committed = await seededGrn("committed");
-      await page.getByRole("row").filter({ hasText: "GRN261100001" }).getByText("GRN261100001").click();
+      await page.getByRole("row").filter({ hasText: `GRN${YYMM}00001` }).getByText(`GRN${YYMM}00001`).click();
       await expect(page).toHaveURL(new RegExp(`goods-receive-note/${committed.id}$`));
     },
   );
@@ -227,9 +228,9 @@ purchaseTest.describe("GRN — Filter / Search", () => {
     },
     async ({ page }) => {
       await page.goto(LIST);
-      await search(page, "GRN261100001");
-      await expect(page.getByRole("row").filter({ hasText: "GRN261100001" })).toHaveCount(1);
-      await expect(page.getByRole("row").filter({ hasText: /GRN261100002|GRN261100003|DRAFT-00000004/ })).toHaveCount(0);
+      await search(page, `GRN${YYMM}00001`);
+      await expect(page.getByRole("row").filter({ hasText: `GRN${YYMM}00001` })).toHaveCount(1);
+      await expect(page.getByRole("row").filter({ hasText: new RegExp(`GRN${YYMM}00002|GRN${YYMM}00003|DRAFT-00000004`) })).toHaveCount(0);
     },
   );
 
@@ -246,11 +247,11 @@ purchaseTest.describe("GRN — Filter / Search", () => {
     },
     async ({ page }) => {
       await page.goto(LIST);
-      await search(page, "GRN261100001");
+      await search(page, `GRN${YYMM}00001`);
       await expect(page.getByRole("row").filter({ hasText: /GRN26|DRAFT-/ })).toHaveCount(1);
       await page.getByRole("button", { name: /clear search/i }).click();
       // the cleared list holds every GRN in the BU; the seeded four must all be among it (other specs may add committed ones)
-      for (const no of ["GRN261100001", "GRN261100002", "GRN261100003", "DRAFT-00000004"]) await expect(page.getByRole("row").filter({ hasText: no })).toHaveCount(1, { timeout: 10_000 });
+      for (const no of [`GRN${YYMM}00001`, `GRN${YYMM}00002`, `GRN${YYMM}00003`, "DRAFT-00000004"]) await expect(page.getByRole("row").filter({ hasText: no })).toHaveCount(1, { timeout: 10_000 });
       await expect(page.getByPlaceholder("Search...")).toHaveValue("");
     },
   );
@@ -292,7 +293,7 @@ purchaseTest.describe("GRN — Filter / Search", () => {
       await search(page, SEED_SEARCH);
       await expect(page.getByRole("row").filter({ hasText: SEED_ROWS })).toHaveCount(4, { timeout: 10_000 });
       await search(page, "");
-      for (const no of ["GRN261100001", "GRN261100002", "GRN261100003", "DRAFT-00000004"]) await expect(page.getByRole("row").filter({ hasText: no })).toHaveCount(1, { timeout: 10_000 });
+      for (const no of [`GRN${YYMM}00001`, `GRN${YYMM}00002`, `GRN${YYMM}00003`, "DRAFT-00000004"]) await expect(page.getByRole("row").filter({ hasText: no })).toHaveCount(1, { timeout: 10_000 });
       await expect(page.getByText("No data found")).toHaveCount(0);
     },
   );
@@ -314,7 +315,7 @@ purchaseTest.describe("GRN — Filter / Search", () => {
       await expect(page.getByRole("row").filter({ hasText: /GRN26|DRAFT-/ })).toHaveCount(1);
       await expect(page.getByRole("row").filter({ hasText: "DRAFT-00000004" })).toHaveCount(1);
       await search(page, "เอบีโอ");
-      for (const no of ["GRN261100001", "GRN261100002", "GRN261100003", "DRAFT-00000004"]) await expect(page.getByRole("row").filter({ hasText: no })).toHaveCount(1, { timeout: 10_000 });
+      for (const no of [`GRN${YYMM}00001`, `GRN${YYMM}00002`, `GRN${YYMM}00003`, "DRAFT-00000004"]) await expect(page.getByRole("row").filter({ hasText: no })).toHaveCount(1, { timeout: 10_000 });
     },
   );
 
@@ -341,7 +342,9 @@ purchaseTest.describe("GRN — Create from Single PO", () => {
       await expect(page).toHaveURL(/from-po$/);
       await page.getByRole("radio").first().click();
       await button(page, "Next").click();
-      await tickPo(page, "PO261100003");
+      await tickPo(page, `PO${YYMM}00003`);
+      // The wizard has a third step, "Receive Items" (frontend 48949a5e): Next opens it, Confirm hands over to the form.
+      await button(page, "Next").click();
       await button(page, "Confirm").click();
       await expect(page).toHaveURL(/new\?doc_type=purchase_order/);
       await expect(rowsOf(page).filter({ hasText: "Ground Beef" })).toHaveCount(1);
@@ -402,7 +405,8 @@ purchaseTest.describe("GRN — Create from Multiple POs", () => {
       await page.getByRole("radio").first().click();
       await button(page, "Next").click();
       // BE #1108: the STD draft PO holds a DRAFT- number, so the STD numbered POs start one lower than before.
-      for (const no of ["PO261100005", "PO261100006"]) await tickPo(page, no);
+      for (const no of [`PO${YYMM}00005`, `PO${YYMM}00006`]) await tickPo(page, no);
+      await button(page, "Next").click();
       await button(page, "Confirm").click();
       await expect(page).toHaveURL(/new\?doc_type=purchase_order/);
       await expect(rowsOf(page).filter({ hasText: "PORK CHOP" })).toHaveCount(1);
@@ -1452,7 +1456,7 @@ purchaseTest.describe("GRN — Activity Log", () => {
       await goto(page, s.id);
       await page.getByRole("button", { name: "Activity", exact: true }).click();
       const sheet = page.locator("[role=dialog]:visible").last();
-      await expect(sheet).toContainText("GRN261100003", { timeout: 10_000 });
+      await expect(sheet).toContainText(`GRN${YYMM}00003`, { timeout: 10_000 });
       await expect(sheet).toContainText("Created");
       await expect(sheet).toContainText("Saved");
       await expect(sheet).toContainText("purchase carmensoftware");

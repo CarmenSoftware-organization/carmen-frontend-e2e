@@ -1,4 +1,5 @@
 import { test as baseTest, expect } from "@playwright/test";
+import { YYMM } from "./helpers/seed-doc-no";
 import { createAuthTest } from "./fixtures/auth.fixture";
 import { PurchaseRequestPage, LIST_PATH } from "./pages/purchase-request.page";
 import { createDraftPR, submitDraftPR, deleteDraftPR, e2eDescription } from "./pages/pr-creator.helpers";
@@ -101,11 +102,11 @@ requestorTest.describe("Step 1 — PR List", () => {
       await pr.gotoList();
       await expect(pr.searchInput(), "Search input missing on the PR list").toBeVisible({ timeout: 10_000 });
       await pr.gotoAllDocuments();
-      await pr.searchFor("PR2611");
+      await pr.searchFor(`PR${YYMM}`);
       const rows = recordRows(page);
       await expect(rows.first(), "search for a PR prefix returned no rows").toBeVisible({ timeout: 10_000 });
       // Every listed row carries the searched text.
-      for (const text of await rows.allInnerTexts()) expect(text).toMatch(/PR2611/);
+      for (const text of await rows.allInnerTexts()) expect(text).toMatch(new RegExp(`PR${YYMM}`));
       await pr.searchFor("zzz-no-such-pr");
       await expect(rows).toHaveCount(0, { timeout: 10_000 });
     },

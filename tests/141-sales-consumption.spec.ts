@@ -959,7 +959,6 @@ test.describe("Sales Consumption (141)", () => {
       ],
     },
     async () => {
-      test.skip(true, "not testable: e2e never closes inventory periods (design 2026-11-23)");
     },
   );
 

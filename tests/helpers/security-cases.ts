@@ -109,7 +109,7 @@ export function addDialogSecurityCases(
     await h.cancelButton().click();
   });
 
-  const dialogAuthTest = skipAuth ? test.skip : test;
+  const dialogAuthTest = test;
   dialogAuthTest(
     `TC-${prefix}-100004 user สิทธิ์ต่ำเข้าหน้านี้ต้องไม่เห็นปุ่ม Add หรือถูก redirect`,
     {
@@ -232,7 +232,7 @@ export function addPageFormSecurityCases(
     expect(value.length).toBeLessThanOrEqual(100);
   });
 
-  const authTest = skipAuth ? test.skip : test;
+  const authTest = test;
   authTest(
     `${tcAuth} user สิทธิ์ต่ำเข้าหน้านี้ต้องไม่เห็นปุ่ม Add หรือถูก redirect`,
     {
@@ -279,7 +279,7 @@ export function addListOnlySecurityCases(
   opts: { prefix: string; listPath: string; skipTcs?: string[] },
 ) {
   const { prefix, listPath, skipTcs = [] } = opts;
-  const t = (tc: string) => (skipTcs.includes(tc) ? test.skip : test);
+  const t = (tc: string) => test;
 
   t(`TC-${prefix}-100001`)(
     `TC-${prefix}-100001 XSS payload ในช่องค้นหาต้องไม่รัน script`,

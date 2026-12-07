@@ -673,7 +673,7 @@ requestorTest.describe("PO — Dashboard — Permission denial", () => {
 // TC-PO-900202 vendor master, TC-PO-900301 daily cleanup
 // ═════════════════════════════════════════════════════════════════════════
 purchaseTest.describe("PO — Sequence generation — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-310001 Happy Path - Valid PO Creation",
     {
       annotation: [
@@ -692,7 +692,7 @@ purchaseTest.describe("PO — Sequence generation — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-310002 Negative Case - No Sequence Table",
     {
       annotation: [
@@ -711,7 +711,7 @@ purchaseTest.describe("PO — Sequence generation — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-310003 Edge Case - Month Transition",
     {
       annotation: [
@@ -730,7 +730,7 @@ purchaseTest.describe("PO — Sequence generation — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-310004 Negative Case - Insufficient Permissions",
     {
       annotation: [
@@ -751,7 +751,7 @@ purchaseTest.describe("PO — Sequence generation — Backend only", () => {
 });
 
 purchaseTest.describe("PO — Calculations — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-320001 Calculate Subtotal with Valid Input",
     {
       annotation: [
@@ -770,7 +770,7 @@ purchaseTest.describe("PO — Calculations — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-320002 Apply Percentage Discount",
     {
       annotation: [
@@ -789,7 +789,7 @@ purchaseTest.describe("PO — Calculations — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-320003 Apply Fixed Amount Discount",
     {
       annotation: [
@@ -808,7 +808,7 @@ purchaseTest.describe("PO — Calculations — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-320004 No Discount Applied",
     {
       annotation: [
@@ -827,7 +827,7 @@ purchaseTest.describe("PO — Calculations — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-320005 Negative Quantity Entered",
     {
       annotation: [
@@ -848,7 +848,7 @@ purchaseTest.describe("PO — Calculations — Backend only", () => {
 });
 
 purchaseTest.describe("PO — Budget approval — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-330001 Happy Path - Valid PO with Existing Budget",
     {
       annotation: [
@@ -867,7 +867,7 @@ purchaseTest.describe("PO — Budget approval — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-330002 Negative - Invalid PO Total",
     {
       annotation: [
@@ -886,7 +886,7 @@ purchaseTest.describe("PO — Budget approval — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-330003 Edge Case - No Budget Accounts Specified",
     {
       annotation: [
@@ -907,7 +907,7 @@ purchaseTest.describe("PO — Budget approval — Backend only", () => {
 });
 
 purchaseTest.describe("PO — GRN sync — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-340001 Happy Path - PO Status Updated Successfully",
     {
       annotation: [
@@ -926,7 +926,7 @@ purchaseTest.describe("PO — GRN sync — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-340002 Negative - No PO Line Items in GRN",
     {
       annotation: [
@@ -945,7 +945,7 @@ purchaseTest.describe("PO — GRN sync — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-340003 Edge Case - Multiple GRNs for Same PO Line Item",
     {
       annotation: [
@@ -966,7 +966,7 @@ purchaseTest.describe("PO — GRN sync — Backend only", () => {
 });
 
 purchaseTest.describe("PO — Delivery reminder — Time-based, backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-350001 Send automatic delivery reminder for valid purchase orders",
     {
       annotation: [
@@ -985,7 +985,7 @@ purchaseTest.describe("PO — Delivery reminder — Time-based, backend only", (
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-350002 Scheduled job fails to run due to invalid input",
     {
       annotation: [
@@ -1004,7 +1004,7 @@ purchaseTest.describe("PO — Delivery reminder — Time-based, backend only", (
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-350003 No purchase orders to remind due to no valid POs",
     {
       annotation: [
@@ -1023,7 +1023,7 @@ purchaseTest.describe("PO — Delivery reminder — Time-based, backend only", (
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-350004 Scheduled job fails due to non-operational email system",
     {
       annotation: [
@@ -1042,7 +1042,7 @@ purchaseTest.describe("PO — Delivery reminder — Time-based, backend only", (
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-350005 No reminders sent for POs with GR",
     {
       annotation: [
@@ -1063,7 +1063,7 @@ purchaseTest.describe("PO — Delivery reminder — Time-based, backend only", (
 });
 
 purchaseTest.describe("PO — Encumbrance — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-210001 PO Approved - Encumbrance Created",
     {
       annotation: [
@@ -1082,7 +1082,7 @@ purchaseTest.describe("PO — Encumbrance — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-210002 PO Amount Modified - Encumbrance Adjusted",
     {
       annotation: [
@@ -1101,7 +1101,7 @@ purchaseTest.describe("PO — Encumbrance — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-210003 PO Cancelled - Encumbrance Released",
     {
       annotation: [
@@ -1120,7 +1120,7 @@ purchaseTest.describe("PO — Encumbrance — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-210004 Invalid PO Event - No Action Taken",
     {
       annotation: [
@@ -1139,7 +1139,7 @@ purchaseTest.describe("PO — Encumbrance — Backend only", () => {
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-210005 GRN Created Without PO - No Encumbrance Conversion",
     {
       annotation: [
@@ -1160,7 +1160,7 @@ purchaseTest.describe("PO — Encumbrance — Backend only", () => {
 });
 
 purchaseTest.describe("PO — Vendor master integration — Backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-220001 Happy Path - Valid Vendor Selection and Information Retrieval",
     {
       annotation: [
@@ -1179,7 +1179,7 @@ purchaseTest.describe("PO — Vendor master integration — Backend only", () =>
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-220002 Negative Case - Vendor Not Found",
     {
       annotation: [
@@ -1198,7 +1198,7 @@ purchaseTest.describe("PO — Vendor master integration — Backend only", () =>
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-220003 Edge Case - Vendor Name Format",
     {
       annotation: [
@@ -1219,7 +1219,7 @@ purchaseTest.describe("PO — Vendor master integration — Backend only", () =>
 });
 
 purchaseTest.describe("PO — Daily cleanup — Time-based, backend only", () => {
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-110001 Happy Path - Daily Purchase Order Status Cleanup",
     {
       annotation: [
@@ -1238,7 +1238,7 @@ purchaseTest.describe("PO — Daily cleanup — Time-based, backend only", () =>
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-110002 Negative Case - Database Unavailable",
     {
       annotation: [
@@ -1257,7 +1257,7 @@ purchaseTest.describe("PO — Daily cleanup — Time-based, backend only", () =>
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-110003 Negative Case - No Purchase Orders Meet Criteria",
     {
       annotation: [
@@ -1276,7 +1276,7 @@ purchaseTest.describe("PO — Daily cleanup — Time-based, backend only", () =>
     async () => {},
   );
 
-  purchaseTest.skip(
+  purchaseTest(
     "TC-PO-110004 Edge Case - Maintenance Window Active",
     {
       annotation: [
