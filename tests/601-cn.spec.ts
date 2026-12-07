@@ -1,4 +1,5 @@
 import { expect, type Page } from "@playwright/test";
+import { YYMM } from "./helpers/seed-doc-no";
 import { writeFileSync, mkdtempSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -70,7 +71,7 @@ async function search(page: Page, text: string) {
 
 /** The two data:reset notes are listed (one row each); other CNs on the BU do not matter. */
 async function expectSeededCnRows(page: Page) {
-  for (const no of ["CN26110001", "CN26110002"]) {
+  for (const no of [`CN${YYMM}0001`, `CN${YYMM}0002`]) {
     await expect(page.getByRole("row").filter({ hasText: no })).toHaveCount(1, { timeout: 10_000 });
   }
 }
@@ -82,7 +83,7 @@ async function save(page: Page) {
 }
 
 /** New CN form up to (not including) Create: vendor, GRN, reason, tax invoice no./date. */
-async function fillHeader(page: Page, taxNo: string, grnNo = "GRN261100002") {
+async function fillHeader(page: Page, taxNo: string, grnNo = `GRN${YYMM}00002`) {
   await page.goto(`${LIST}/new`);
   await pickLookup(page, page.getByRole("button", { name: "Select Vendor" }));
   await pickLookup(page, page.getByRole("button", { name: "Select GRN" }), grnNo);
@@ -137,11 +138,11 @@ purchaseTest.describe("CN — List", () => {
     },
     async ({ page }) => {
       await new CreditNotePage(page).gotoList();
-      await expect(page.getByRole("row").filter({ hasText: "CN26110001" })).toContainText(/draft/i);
-      await expect(page.getByRole("row").filter({ hasText: "CN26110002" })).toContainText(/completed/i);
-      await expect(page.getByRole("row").filter({ hasText: "CN26110001" })).toContainText("GRN261100001");
+      await expect(page.getByRole("row").filter({ hasText: `CN${YYMM}0001` })).toContainText(/draft/i);
+      await expect(page.getByRole("row").filter({ hasText: `CN${YYMM}0002` })).toContainText(/completed/i);
+      await expect(page.getByRole("row").filter({ hasText: `CN${YYMM}0001` })).toContainText(`GRN${YYMM}00001`);
       const draft = await seededCn("draft");
-      await page.getByRole("row").filter({ hasText: "CN26110001" }).getByText("CN26110001").click();
+      await page.getByRole("row").filter({ hasText: `CN${YYMM}0001` }).getByText(`CN${YYMM}0001`).click();
       await expect(page).toHaveURL(new RegExp(`credit-note/${draft.id}$`));
     },
   );
@@ -165,8 +166,8 @@ purchaseTest.describe("CN — List", () => {
       await page.getByText("DRAFT", { exact: true }).last().click();
       expect(decodeURIComponent((await filtered).url())).toMatch(/status/i);
       await page.keyboard.press("Escape");
-      await expect(page.getByRole("row").filter({ hasText: "CN26110001" })).toHaveCount(1);
-      await expect(page.getByRole("row").filter({ hasText: "CN26110002" })).toHaveCount(0);
+      await expect(page.getByRole("row").filter({ hasText: `CN${YYMM}0001` })).toHaveCount(1);
+      await expect(page.getByRole("row").filter({ hasText: `CN${YYMM}0002` })).toHaveCount(0);
     },
   );
 
@@ -231,7 +232,7 @@ purchaseTest.describe("CN — List", () => {
       await page.getByText("CANCELLED", { exact: true }).last().click();
       await page.keyboard.press("Escape");
       await expect(page.getByText("No data found")).toBeVisible({ timeout: 10_000 });
-      await expect(page.getByRole("row").filter({ hasText: /CN2611/ })).toHaveCount(0);
+      await expect(page.getByRole("row").filter({ hasText: new RegExp(`CN${YYMM}`) })).toHaveCount(0);
     },
   );
 });
@@ -265,7 +266,7 @@ withReason("CN — Create from GRN", () => {
       }
       expect(mine).toHaveLength(1);
       expect(mine[0].credit_note_type).toBe("quantity_return");
-      expect(mine[0].grn?.no).toBe("GRN261100002");
+      expect(mine[0].grn?.no).toBe(`GRN${YYMM}00002`);
       expect(mine[0].credit_note_detail).toHaveLength(1);
       expect(Number(mine[0].credit_note_detail[0].return_qty)).toBe(1);
       expect(mine[0].doc_status).toBe("draft");
@@ -289,7 +290,7 @@ withReason("CN — Create from GRN", () => {
       await pickLookup(page, page.getByRole("button", { name: "Select Vendor" }));
       await expect(page.getByRole("button", { name: "Select GRN" })).toBeEnabled({ timeout: 10_000 });
       await page.getByRole("button", { name: "Select GRN" }).click();
-      await expect(page.locator("[data-slot=popover-content]:visible button[data-value]").filter({ hasText: "GRN261100002" })).toBeVisible();
+      await expect(page.locator("[data-slot=popover-content]:visible button[data-value]").filter({ hasText: `GRN${YYMM}00002` })).toBeVisible();
     },
   );
 
@@ -402,7 +403,7 @@ withReason("CN — Create validation", () => {
       const taxNo = `E2E-CN-noreason-${uid}`;
       await page.goto(`${LIST}/new`);
       await pickLookup(page, page.getByRole("button", { name: "Select Vendor" }));
-      await pickLookup(page, page.getByRole("button", { name: "Select GRN" }), "GRN261100002");
+      await pickLookup(page, page.getByRole("button", { name: "Select GRN" }), `GRN${YYMM}00002`);
       await page.locator("#cn-tax-invoice-no").fill(taxNo);
       await addFromGrn(page, 1);
       await expectRefused(page, /credit-note/, () => button(page, "Create").click(), toastWith(page, /aren't filled in correctly|Check these fields again/i));
@@ -454,9 +455,9 @@ purchaseTest.describe("CN — View", () => {
       const rec = (await getCn(d.id)).data!;
       expect(rec.credit_note_detail).toHaveLength(1);
       const main = page.locator("main");
-      await expect(main).toContainText("CN26110001");
+      await expect(main).toContainText(`CN${YYMM}0001`);
       await expect(main).toContainText(/draft/i);
-      await expect(main).toContainText("GRN261100001");
+      await expect(main).toContainText(`GRN${YYMM}00001`);
       await expect(main).toContainText("Quantity Return");
       await expect(main).toContainText(rec.credit_note_detail[0].product.name);
       await expect(main).toContainText(/Grand Total\s*\|?\s*100\.00/);
@@ -1162,9 +1163,9 @@ purchaseTest.describe("CN — Create form: vendor/GRN lookup (revived)", () => {
     async ({ page }) => {
       await page.goto(`${LIST}/new`);
       await pickLookup(page, page.getByRole("button", { name: "Select Vendor" }));
-      const picked = await pickLookup(page, page.getByRole("button", { name: "Select GRN" }), "GRN261100002");
-      expect(picked).toContain("GRN261100002");
-      await expect(page.locator("main")).toContainText("GRN261100002");
+      const picked = await pickLookup(page, page.getByRole("button", { name: "Select GRN" }), `GRN${YYMM}00002`);
+      expect(picked).toContain(`GRN${YYMM}00002`);
+      await expect(page.locator("main")).toContainText(`GRN${YYMM}00002`);
     },
   );
 });
