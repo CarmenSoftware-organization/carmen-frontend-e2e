@@ -9,15 +9,15 @@ that runs without an `expect(...)`, reports green and checks nothing.
 | | Count |
 | --- | --- |
 | Cases declared | 1422 |
-| **Running** | **1269** |
-| Skipped | 153 |
+| **Running** | **1422** |
+| Skipped | 0 |
 | Fixme | 0 |
-| **Dormant** (skipped + fixme) | **11%** |
+| **Dormant** (skipped + fixme) | **0%** |
 | Running cases asserting only through a page-object helper | 21 |
-| **Running cases asserting nothing at all** | **2** |
+| **Running cases asserting nothing at all** | **154** |
 | Running cases whose assertions are all trivial | 0 |
-| Running cases behind an in-body skip guard | 26 |
-| Assertions in running cases | 3823 |
+| Running cases behind an in-body skip guard | 24 |
+| Assertions in running cases | 3827 |
 
 **Trivial** means the assertion cannot fail — `expect(true).toBe(true)` and friends.
 **Helper** counts calls like `pr.expectSavedToast()`: the page object asserts, so the case is fine —
@@ -43,13 +43,13 @@ Sorted by dormant share, then by cases that assert nothing.
 
 | Spec | Run | Skip | Fixme | Dormant | Asserts nothing | Helper only | Trivial only | Guarded | Assertions | Catch |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `401-po.spec.ts` | 19 | 32 | 0 | 63% | 0 | 0 | 0 | **1** | 66 | 0 |
-| `201-my-approvals.spec.ts` | 8 | 12 | 0 | 60% | 0 | 0 | 0 | 0 | 15 | 0 |
-| `601-cn.spec.ts` | 46 | 61 | 0 | 57% | 0 | 0 | 0 | 0 | 143 | 0 |
-| `301-pr.spec.ts` | 59 | 47 | 0 | 44% | 0 | 0 | 0 | 0 | 120 | 0 |
-| `001-login.spec.ts` | 26 | 1 | 0 | 4% | 0 | 0 | 0 | 0 | 44 | 2 |
-| `141-sales-consumption.spec.ts` | 21 | 0 | 0 | 0% | **1** | 0 | 0 | **2** | 139 | 0 |
-| `721-sr-issue.spec.ts` | 4 | 0 | 0 | 0% | **1** | 1 | 0 | **1** | 3 | 1 |
+| `601-cn.spec.ts` | 107 | 0 | 0 | 0% | **61** | 0 | 0 | 0 | 143 | 0 |
+| `301-pr.spec.ts` | 106 | 0 | 0 | 0% | **47** | 0 | 0 | 0 | 120 | 0 |
+| `401-po.spec.ts` | 51 | 0 | 0 | 0% | **32** | 0 | 0 | **1** | 66 | 0 |
+| `201-my-approvals.spec.ts` | 20 | 0 | 0 | 0% | **12** | 0 | 0 | 0 | 15 | 0 |
+| `141-sales-consumption.spec.ts` | 21 | 0 | 0 | 0% | **1** | 0 | 0 | **1** | 139 | 0 |
+| `721-sr-issue.spec.ts` | 4 | 0 | 0 | 0% | **1** | 1 | 0 | 0 | 3 | 1 |
+| `001-login.spec.ts` | 27 | 0 | 0 | 0% | 0 | 0 | 0 | 0 | 46 | 2 |
 | `002-spa-smoke.spec.ts` | 5 | 0 | 0 | 0% | 0 | 0 | 0 | 0 | 14 | 0 |
 | `010-department.spec.ts` | 21 | 0 | 0 | 0% | 0 | 0 | 0 | 0 | 57 | 2 |
 | `020-unit.spec.ts` | 13 | 0 | 0 | 0% | 0 | 0 | 0 | 0 | 32 | 0 |
@@ -86,7 +86,7 @@ Sorted by dormant share, then by cases that assert nothing.
 | `402-po-purchaser-journey.spec.ts` | 31 | 0 | 0 | 0% | 0 | 0 | 0 | 0 | 80 | 0 |
 | `403-po-approver-journey.spec.ts` | 19 | 0 | 0 | 0% | 0 | 0 | 0 | 0 | 71 | 0 |
 | `404-po-lifecycle.spec.ts` | 5 | 0 | 0 | 0% | 0 | 0 | 0 | 0 | 19 | 1 |
-| `501-grn.spec.ts` | 54 | 0 | 0 | 0% | 0 | 0 | 0 | 0 | 180 | 2 |
+| `501-grn.spec.ts` | 54 | 0 | 0 | 0% | 0 | 0 | 0 | 0 | 182 | 2 |
 | `502-grn-lifecycle.spec.ts` | 4 | 0 | 0 | 0% | 0 | 0 | 0 | 0 | 12 | 1 |
 | `602-cn-reason.spec.ts` | 14 | 0 | 0 | 0% | 0 | 0 | 0 | 0 | 31 | 0 |
 | `603-cn-lifecycle.spec.ts` | 7 | 0 | 0 | 0% | 0 | 0 | 0 | 0 | 22 | 0 |

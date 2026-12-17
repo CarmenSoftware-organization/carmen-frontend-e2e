@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { createAuthTest } from "./fixtures/auth.fixture";
 import { GRNPage } from "./pages/grn.page";
 import { createDraftGrn, createExtraCostType, deleteExtraCostType, deleteGrnsByPrefix, getGrn, listGrns, seededGrn } from "./helpers/grn-api";
-import { buGet } from "./helpers/bu-api";
+import { buGet, buSend } from "./helpers/bu-api";
 import { addRow, button, confirmDialog, field, lastToast, pickDate, pickLookup, typeInto } from "./helpers/movement/ui";
 import { uid } from "./helpers/test-data";
 import { expectBlocked, expectRefused } from "./helpers/settle";
@@ -15,6 +15,7 @@ import { expectBlocked, expectRefused } from "./helpers/settle";
 // Roles (permissions read from /api/user/profile of the TEST BU):
 //  - Purchase  : goods_received_note create/update/delete/commit/view
 //  - FC        : goods_received_note.view ONLY -> the "no permission" role
+//                (role v2: Commit / Void need goods_received_note.commit / .void - hidden in the footer and 403 at the gateway)
 //  - Requestor : no GRN permission at all (list shows "Permission Denied")
 // Mutating cases work on their own draft GRN seeded through the API (invoice no. "E2E-GRN ...",
 // tests/helpers/grn-api.ts) and clean it up; the four seeded "STD-grn.*" documents
@@ -69,7 +70,9 @@ async function removeFirstLine(page: Page) {
   await expect(removers).toHaveCount(before - 1);
 }
 const NO_GATE =
-  "suspected bug: view-only FC gets an enabled GRN action - the FE does not gate it (list 'New Goods Receive Note' passes no addDisabled, grn-footer-action.tsx Commit/Void carry no permission check) and the gateway good-received-notes controller has no permission decorator";
+  "suspected bug: view-only FC gets an enabled 'New Goods Receive Note' button - the list passes no addDisabled and the gateway does not check goods_received_note.create on POST /good-received-notes (Commit and Void are gated since role v2 - TC-GRN-110002 / 120002)";
+/** No GRN has this id: a permission refusal (403) is answered before the lookup, so a probe with it never touches a document. */
+const NO_SUCH_GRN = "00000000-0000-4000-8000-000000000000";
 
 /** From the list: Search box + Enter (the box only searches on Enter / the magnifier). */
 async function search(page: Page, text: string) {
@@ -1069,20 +1072,22 @@ fcTest.describe("GRN — Commit — Permission denial", () => {
     "TC-GRN-110002 Negative - No Permission to Commit GRN",
     {
       annotation: [
-        { type: "preconditions", description: "Login เป็น FC (view อย่างเดียว); GRN DRAFT-00000004" },
-        { type: "steps", description: "1. เปิดหน้า detail ของ DRAFT-00000004\n2. ดูปุ่ม Commit ที่ footer" },
-        { type: "expected", description: "ปุ่ม Commit ถูกปิดใช้งาน (aria-disabled) — ผู้ไม่มีสิทธิ์ commit ไม่ควรกดได้" },
+        { type: "preconditions", description: "Login เป็น FC (goods_received_note.view อย่างเดียว ไม่มี .commit); GRN draft ที่ seed ไว้ (STD-grn.draft)" },
+        { type: "steps", description: "1. เปิดหน้า detail ของ GRN draft\n2. ดู footer ว่ามีปุ่ม Commit ไหม\n3. ยิง PATCH /good-received-notes/<id ที่ไม่มีจริง>/commit ด้วยบัญชี FC" },
+        { type: "expected", description: "footer ไม่มีปุ่ม Commit และ gateway ตอบ 403 (ตรวจสิทธิ์ก่อนหาเอกสาร จึงไม่มีใบไหนถูกแตะ)" },
         { type: "priority", description: "High" },
         { type: "testType", description: "Authorization" },
+        { type: "note", description: "ด่านสิทธิ์มาจาก role v2 (backend #1182 + frontend #839) — เดิมเคสนี้ปักเป็น suspected bug เพราะ FE และ gateway ไม่ตรวจ" },
       ],
     },
     async ({ page }) => {
       const d = await seededGrn("draft");
       await page.goto(`${LIST}/${d.id}`);
-      const commit = page.getByRole("button", { name: "Commit", exact: true });
-      await expect(commit).toBeVisible({ timeout: 20_000 });
-      fcTest.fail(true, NO_GATE);
-      await expect(commit).toHaveAttribute("aria-disabled", "true");
+      // The summary bar is where Commit / Void sit; once it shows, the document and the profile's permissions are both loaded.
+      await expect(page.locator("main")).toContainText("Grand Total", { timeout: 20_000 });
+      await expect(page.getByRole("button", { name: "Commit", exact: true })).toHaveCount(0);
+      const refused = await buSend("FC", "PATCH", `/good-received-notes/${NO_SUCH_GRN}/commit`, { doc_version: 0 });
+      expect(refused.status, "commit as FC must be refused on the permission, before the document is looked up").toBe(403);
     },
   );
 
@@ -1142,20 +1147,21 @@ fcTest.describe("GRN — Void — Permission denial", () => {
     "TC-GRN-120002 Void GRN - No Permission",
     {
       annotation: [
-        { type: "preconditions", description: "Login เป็น FC (view อย่างเดียว); GRN DRAFT-00000004" },
-        { type: "steps", description: "1. เปิดหน้า detail ของ DRAFT-00000004\n2. ดูปุ่ม Void ที่ footer" },
-        { type: "expected", description: "ปุ่ม Void ถูกปิดใช้งาน (aria-disabled) — ผู้ไม่มีสิทธิ์ไม่ควร void ได้" },
+        { type: "preconditions", description: "Login เป็น FC (goods_received_note.view อย่างเดียว ไม่มี .void); GRN draft ที่ seed ไว้ (STD-grn.draft)" },
+        { type: "steps", description: "1. เปิดหน้า detail ของ GRN draft\n2. ดู footer ว่ามีปุ่ม Void ไหม\n3. ยิง DELETE /good-received-notes/<id ที่ไม่มีจริง>/void ด้วยบัญชี FC" },
+        { type: "expected", description: "footer ไม่มีปุ่ม Void และ gateway ตอบ 403 (ตรวจสิทธิ์ก่อนหาเอกสาร จึงไม่มีใบไหนถูกแตะ)" },
         { type: "priority", description: "High" },
         { type: "testType", description: "Authorization" },
+        { type: "note", description: "ด่านสิทธิ์มาจาก role v2 (backend #1182 + frontend #839) — เดิมเคสนี้ปักเป็น suspected bug เพราะ FE และ gateway ไม่ตรวจ" },
       ],
     },
     async ({ page }) => {
       const d = await seededGrn("draft");
       await page.goto(`${LIST}/${d.id}`);
-      const voidBtn = page.getByRole("button", { name: "Void", exact: true });
-      await expect(voidBtn).toBeVisible({ timeout: 20_000 });
-      fcTest.fail(true, NO_GATE);
-      await expect(voidBtn).toHaveAttribute("aria-disabled", "true");
+      await expect(page.locator("main")).toContainText("Grand Total", { timeout: 20_000 });
+      await expect(page.getByRole("button", { name: "Void", exact: true })).toHaveCount(0);
+      const refused = await buSend("FC", "DELETE", `/good-received-notes/${NO_SUCH_GRN}/void`, { void_reason: "e2e: permission probe" });
+      expect(refused.status, "void as FC must be refused on the permission, before the document is looked up").toBe(403);
     },
   );
 
