@@ -12,7 +12,10 @@ import type { RowLedger } from "./row-ledger";
 import { createDoc, transition, why } from "./transition";
 import { localDate } from "../period";
 
-const STOREMANAGER = "carmensoftware.dev+storemanager@gmail.com";
+// Stock-ins are posted by purchase: its role is the one holding the stock_in permissions on the TEST BUs
+// (storemanager is "Approval" — no stock_in key, so its commit is refused once the gateway checks it).
+// purchase เป็นคนลงใบรับเข้า — role เดียวใน TEST BU ที่ถือสิทธิ์ stock_in
+const PURCHASE = "carmensoftware.dev+purchase@gmail.com";
 // ProductUpdateSchema location entries accept location_id, shelf_id, min/max/par — no re_order_qty.
 const PAR = { par_qty: 100, min_qty: 10, max_qty: 150 };
 
@@ -76,10 +79,10 @@ export async function seedStock(sessions: Sessions, cfg: ResetConfig, ctx: SeedC
     if (res.ok) result.created += 1;
     else result.failed.push(why(`product locations ${productId}`, res));
   }
-  const store = await sessions.client(STOREMANAGER);
+  const purchase = await sessions.client(PURCHASE);
   const base = `/api/${cfg.buCode}/stock-ins`;
   for (const si of plan.stockIns) {
-    const created = await createDoc(store, base, {
+    const created = await createDoc(purchase, base, {
       adjustment_type_id: ctx.adjustmentTypeId,
       location_id: si.locationId,
       si_date: isoDay(ctx.today),
@@ -97,7 +100,7 @@ export async function seedStock(sessions: Sessions, cfg: ResetConfig, ctx: SeedC
       ledger.record(si.row, null, false, reason);
       continue;
     }
-    const committed = await transition(store, `${base}/${created.id}`, "commit", (v) => ({ doc_version: v }));
+    const committed = await transition(purchase, `${base}/${created.id}`, "commit", (v) => ({ doc_version: v }));
     if (committed.ok) {
       result.created += 1;
       ledger.record(si.row, created.no ?? created.id, true);

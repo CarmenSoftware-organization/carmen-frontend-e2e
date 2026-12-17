@@ -4,7 +4,7 @@ import { RowLedger } from "../../scripts/data-reset/docs/row-ledger";
 import { addDays } from "../../scripts/data-reset/docs/dates";
 import { createSessions } from "../../scripts/data-reset/sessions";
 import { fakeBackend } from "./fake-backend";
-import { cfg, ctx } from "./docs-fixtures";
+import { cfg, ctx, email } from "./docs-fixtures";
 
 const current = "/api/BU-GR2VYNKQ/inventory-periods/current";
 const open = { data: { status: "open", start_at: "2026-11-01T00:00:00Z", end_at: "2026-11-30T23:59:59Z" } };
@@ -52,7 +52,7 @@ describe("seedStock", () => {
     expect(backend.writes()).toEqual([]);
   });
 
-  it("sets par levels as admin, then posts and commits each stock-in as storemanager", async () => {
+  it("sets par levels as admin, then posts and commits each stock-in as purchase", async () => {
     let n = 0;
     const backend = fakeBackend(
       {
@@ -69,6 +69,10 @@ describe("seedStock", () => {
     expect(writes.filter((w) => w.startsWith("PATCH /api/config/BU-GR2VYNKQ/products/"))).toHaveLength(10);
     expect(writes.filter((w) => w === "POST /api/BU-GR2VYNKQ/stock-ins")).toHaveLength(5);
     expect(writes.filter((w) => /stock-ins\/si\d\/commit$/.test(w))).toHaveLength(5);
+    // purchase holds the stock_in permissions on the TEST BUs; storemanager ("Approval") has none and is refused at commit.
+    const stockWrites = backend.writesBy().filter((c) => c.path.startsWith("/api/BU-GR2VYNKQ/stock-ins"));
+    expect(new Set(stockWrites.map((c) => c.caller))).toEqual(new Set([email("purchase")]));
+    expect(new Set(backend.writesBy().filter((c) => c.path.startsWith("/api/config/")).map((c) => c.caller))).toEqual(new Set([cfg.adminEmail]));
     expect(Object.keys(ledger.rows()).sort()).toEqual(
       ["stock.expired", "stock.near-expiry", "stock.on-hand.l1", "stock.on-hand.l2", "stock.tiers"],
     );

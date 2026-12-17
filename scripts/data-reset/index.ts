@@ -16,7 +16,7 @@ import { seedAccountingBase } from "./accounting";
 import { seedArBase } from "./ar";
 import { seedMappings } from "./mappings";
 import { countRolesToCopy } from "./roles";
-import { seedAccess, seedAccountingRoles } from "./access";
+import { ROLE_EXTRA_KEYS, seedAccess, seedAccountingRoles, seedRoleExtras } from "./access";
 import { seedPeriod, planPeriod, planNextPeriod, planHistoryPeriod } from "./period";
 import { callReset } from "./reset";
 import { createSessions } from "./sessions";
@@ -123,6 +123,7 @@ export async function runDataReset(args: ResetArgs, cfg: ResetConfig, deps: RunD
     if (cfg.buCode !== BU_CODE) log(`copy-roles: would copy ${toCopy} roles from ${BU_CODE} (name + granted permissions, mapped by resource.action) before assigning them`);
     log("access: would POST each account's missing role (requestor, hod, purchase, fc/gm/owner/storemanager → Approval, budget → Accounting) and set THB as the BU's default currency if none is set");
     log("accounting-roles: would create \"Accounting Approver\" (budget: AP + AR void, JV void / post / reverse) and \"Accounting Viewer\" (requestor: view only, incl. AP / AR view) from the BU's permission catalog, unless they exist");
+    log(`role-extras: would grant ${Object.entries(ROLE_EXTRA_KEYS).map(([role, keys]) => `${role}: ${keys.join(", ")}`).join("; ")} unless the role holds them`);
     log(`workflows: would POST ${fixture.workflows.map((w) => w.name).join(", ")}`);
     if (!args.withHistory) {
       log(`period: would POST ${JSON.stringify(planPeriod(now))} unless an open period covers today, then ensure ${JSON.stringify(planNextPeriod(now))} exists via POST /next`);
@@ -187,6 +188,7 @@ export async function runDataReset(args: ResetArgs, cfg: ResetConfig, deps: RunD
   if (mappings.firstDepartment) {
     results.push(await seedAccess(sessions, cfg, env.userIds));
     results.push(await seedAccountingRoles(sessions, cfg, env.userIds));
+    results.push(await seedRoleExtras(sessions, cfg));
   }
   if (mappings.firstDepartment) {
     results.push(await seedWorkflows(sessions, cfg, fixture, env.users, mappings.firstDepartment));

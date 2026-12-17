@@ -72,6 +72,10 @@ function routes(over: Record<string, unknown> = {}) {
       },
     },
     [`POST ${base}/application-roles`]: (b: unknown) => ({ data: { id: `new-${(b as { application_role_name: string }).application_role_name}` } }),
+    // role-extras reads the Purchase role's own detail (the whole catalog with is_granted).
+    [`GET ${base}/application-roles/r-Purchase`]: {
+      data: { id: "r-Purchase", permissions: [{ permission_id: "perm-po-send", resource: "procurement.purchase_order", action: "send", is_granted: false }] },
+    },
     "GET /api/business-units": { data: { id: "bu-1", code: "BU-GR2VYNKQ", doc_version: 1, default_currency_id: null } },
     [`GET ${base}/currencies`]: { data: [{ id: "c-thb", code: "THB" }] },
     [`GET ${base}/workflows`]: { data: [] },
@@ -151,6 +155,7 @@ describe("runDataReset", () => {
       `PUT ${base}/locations-users/`,
       `POST ${base}/user-application-roles`,
       `POST ${base}/application-roles`,
+      `PUT ${base}/application-roles/r-Purchase`,
       `POST ${base}/workflows`,
       "POST /api/BU-GR2VYNKQ/inventory-periods",
     ].map((p) => firstWrite(writes, p));
@@ -164,7 +169,8 @@ describe("runDataReset", () => {
     expect(backend.writes()).toEqual([]);
     expect(seedCalls).toEqual([true]);
     expect(out).toContain("accounting: would");
-    for (const step of ["reset", "master", "accounting", "mappings", "access", "accounting-roles", "workflows", "period"]) expect(out).toContain(step);
+    for (const step of ["reset", "master", "accounting", "mappings", "access", "accounting-roles", "role-extras", "workflows", "period"]) expect(out).toContain(step);
+    expect(out).toContain("role-extras: would grant Purchase: procurement.purchase_order.send");
   });
 
   it("refuses a live run against a remote backend without --yes", async () => {

@@ -228,3 +228,58 @@ export async function seedAccountingRoles(
   }
   return result;
 }
+
+/**
+ * Permissions topped up on a base role of the BU. A permission that joins the catalog after the roles
+ * were set up is granted to nobody, so the account that does that step in the suite gets 403 and
+ * loses the button:
+ *  - `procurement.purchase_order.send` (backend 2026-12-14) gates Mark as sent and Send to vendor —
+ *    purchase does both (the PO rows of `docs/purchase-orders.ts`, specs 401 / 402).
+ * The role-v2 keys (PO close, GRN void, stock in / out commit + void) are not listed: the backend
+ * migration grants them to every role that already did that work, Purchase included.
+ * สิทธิ์ที่เติมให้ role หลักของ BU — สิทธิ์ที่เพิ่มเข้า catalog ทีหลังไม่มี role ไหนได้เอง
+ */
+export const ROLE_EXTRA_KEYS: Record<string, readonly string[]> = {
+  Purchase: ["procurement.purchase_order.send"],
+};
+
+/**
+ * Grant `ROLE_EXTRA_KEYS` to the roles that lack them (add-only, idempotent). The role's own detail
+ * lists every permission of the catalog with `is_granted`, so ids and the current state come from it.
+ * เติมสิทธิ์ที่ role ยังไม่มี — เพิ่มอย่างเดียว รันซ้ำไม่เขียนอะไร
+ */
+export async function seedRoleExtras(sessions: Sessions, cfg: ResetConfig): Promise<StepResult> {
+  const admin = await sessions.client(cfg.adminEmail);
+  const base = `/api/config/${cfg.buCode}`;
+  const result: StepResult = { step: "role-extras", created: 0, skipped: 0, failed: [] };
+  const roles = rowsOf<Role>((await admin.get(`${base}/application-roles?perpage=100`)).body);
+  for (const [name, keys] of Object.entries(ROLE_EXTRA_KEYS)) {
+    const role = roles.find((r) => r.name === name);
+    if (!role) {
+      result.failed.push(`role "${name}" does not exist in the BU — cannot grant ${keys.join(", ")}`);
+      continue;
+    }
+    const path = `${base}/application-roles/${role.id}`;
+    const res = await admin.get(path);
+    if (!res.ok) {
+      result.failed.push(`GET ${path} (${name}) → ${res.status}`);
+      continue;
+    }
+    const detail = (res.body?.data as RoleDetail | undefined)?.permissions ?? [];
+    const byKey = new Map(detail.map((p) => [`${p.resource}.${p.action}`, p]));
+    const unknown = keys.filter((k) => !byKey.has(k));
+    if (unknown.length > 0) {
+      result.failed.push(`${name}: no such permission in the catalog: ${unknown.join(", ")}`);
+      continue;
+    }
+    const missing = keys.filter((k) => !byKey.get(k)!.is_granted).map((k) => byKey.get(k)!.permission_id);
+    if (missing.length === 0) {
+      result.skipped += 1;
+      continue;
+    }
+    const put = await admin.put(path, { permissions: { add: missing } });
+    if (put.ok) result.created += 1;
+    else result.failed.push(`PUT ${path} (${name}) → ${put.status}`);
+  }
+  return result;
+}

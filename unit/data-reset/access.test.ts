@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
-  ACCOUNTING_APPROVER_KEYS, ACCOUNTING_VIEW_KEYS, ROLE_BY_EMAIL, planDefaultCurrency, planRoleAssignments, seedAccess, seedAccountingRoles,
+  ACCOUNTING_APPROVER_KEYS, ACCOUNTING_VIEW_KEYS, ROLE_BY_EMAIL, ROLE_EXTRA_KEYS, planDefaultCurrency, planRoleAssignments, seedAccess, seedAccountingRoles,
+  seedRoleExtras,
 } from "../../scripts/data-reset/access";
 import { createSessions } from "../../scripts/data-reset/sessions";
 import type { ResetConfig } from "../../scripts/data-reset/config";
@@ -179,5 +180,68 @@ describe("seedAccountingRoles", () => {
     const result = await seedAccountingRoles(createSessions(cfg, backend.fetchFn), cfg, userIds);
     expect(result.failed).toEqual(["Accounting Approver: no such permission in the catalog: accounting.gl.reverse"]);
     expect(backend.writes().some((c) => c.path === `${base}/application-roles`)).toBe(true); // the viewer still goes in
+  });
+});
+
+describe("seedRoleExtras", () => {
+  const base = "/api/config/BU-GR2VYNKQ";
+  const SEND = "procurement.purchase_order.send";
+  // A role's own detail lists every permission in the catalog, granted or not.
+  const detail = (granted: boolean, keys: string[] = [SEND, "procurement.purchase_order.view"]) => ({
+    data: {
+      id: "r-Purchase",
+      permissions: keys.map((k) => {
+        const i = k.lastIndexOf(".");
+        return { permission_id: `perm-${k}`, resource: k.slice(0, i), action: k.slice(i + 1), is_granted: k === SEND ? granted : true };
+      }),
+    },
+  });
+  const routes = (over: Record<string, unknown> = {}) => ({
+    [`GET ${base}/application-roles`]: { data: roles },
+    [`GET ${base}/application-roles/r-Purchase`]: detail(false),
+    ...over,
+  });
+
+  it("tops up only the Purchase role, with PO send", () => {
+    // Mark as sent / Send to vendor are purchase's steps; the role-v2 keys come from the backend migration instead.
+    expect(ROLE_EXTRA_KEYS).toEqual({ Purchase: [SEND] });
+  });
+
+  it("adds the missing key to the role and nothing else", async () => {
+    const backend = fakeBackend(routes());
+    const result = await seedRoleExtras(createSessions(cfg, backend.fetchFn), cfg);
+    expect(result).toEqual({ step: "role-extras", created: 1, skipped: 0, failed: [] });
+    expect(backend.writes()).toEqual([
+      { method: "PUT", path: `${base}/application-roles/r-Purchase`, body: { permissions: { add: [`perm-${SEND}`] } } },
+    ]);
+  });
+
+  it("is idempotent: a role that already holds the key is left alone", async () => {
+    const backend = fakeBackend(routes({ [`GET ${base}/application-roles/r-Purchase`]: detail(true) }));
+    const result = await seedRoleExtras(createSessions(cfg, backend.fetchFn), cfg);
+    expect(result).toEqual({ step: "role-extras", created: 0, skipped: 1, failed: [] });
+    expect(backend.writes()).toEqual([]);
+  });
+
+  it("names a key the catalog lacks instead of granting a ghost permission", async () => {
+    const backend = fakeBackend(routes({ [`GET ${base}/application-roles/r-Purchase`]: detail(false, ["procurement.purchase_order.view"]) }));
+    const result = await seedRoleExtras(createSessions(cfg, backend.fetchFn), cfg);
+    expect(result.failed).toEqual([`Purchase: no such permission in the catalog: ${SEND}`]);
+    expect(backend.writes()).toEqual([]);
+  });
+
+  it("reports a missing role, an unreadable role and a refused write", async () => {
+    const noRole = fakeBackend(routes({ [`GET ${base}/application-roles`]: { data: roles.filter((r) => r.name !== "Purchase") } }));
+    expect((await seedRoleExtras(createSessions(cfg, noRole.fetchFn), cfg)).failed).toEqual([
+      `role "Purchase" does not exist in the BU — cannot grant ${SEND}`,
+    ]);
+    const unreadable = fakeBackend(routes({ [`GET ${base}/application-roles/r-Purchase`]: { __status: 500 } }));
+    expect((await seedRoleExtras(createSessions(cfg, unreadable.fetchFn), cfg)).failed).toEqual([
+      `GET ${base}/application-roles/r-Purchase (Purchase) → 500`,
+    ]);
+    const refused = fakeBackend(routes({ [`PUT ${base}/application-roles/r-Purchase`]: { __status: 403 } }));
+    expect((await seedRoleExtras(createSessions(cfg, refused.fetchFn), cfg)).failed).toEqual([
+      `PUT ${base}/application-roles/r-Purchase (Purchase) → 403`,
+    ]);
   });
 });

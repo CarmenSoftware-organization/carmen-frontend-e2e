@@ -52,6 +52,12 @@ bun run data:reset --yes --bu all          # ทั้งสาม BU ตาม�
    (คุมด้วย stage ของ workflow) มีแค่ view / void / post / reverse จึงสร้าง "Accounting Approver" (budget: `accounting.ap.void`,
    `accounting.gl.void` / `post` / `reverse` + view) กับ "Accounting Viewer" (requestor: view อย่างเดียว) โดยอ่าน permission id
    จาก role "Accounting" ของ BU และปฏิเสธชื่อคีย์ที่ไม่มีใน catalog แทนการให้สิทธิ์ผี — เพิ่มทับ role หลัก ไม่ถอดของเดิม
+4c. เติมสิทธิ์ให้ role หลัก (`seedRoleExtras` ใน `access.ts`, ขั้น `role-extras`): สิทธิ์ที่เพิ่มเข้า catalog ทีหลังไม่มี role ไหนได้เอง
+   บัญชีที่ทำขั้นนั้นในชุดเทสจึงโดน 403 และปุ่มหาย — ตอนนี้มีตัวเดียวคือ `procurement.purchase_order.send` ให้ role "Purchase"
+   (Mark as sent / Send to vendor: แถว PO ของ `docs/purchase-orders.ts` และ spec 401 / 402) เพิ่มอย่างเดียว รันซ้ำไม่เขียนอะไร
+   สิทธิ์ของ role v2 (ปิด PO, void GRN, commit / void ของ stock in / out) ไม่อยู่ในรายการนี้ เพราะ migration ฝั่ง backend
+   แจกให้ role ที่ทำงานนั้นอยู่แล้ว — สต๊อกตั้งต้น (`docs/stock.ts`, `docs/pos.ts`) จึงลงด้วยบัญชี purchase ซึ่ง role ถือสิทธิ์ `stock_in`
+   ไม่ใช่ storemanager (role "Approval" ไม่มีคีย์ `stock_in` เลย)
 5. workflow จาก `fixtures/workflows.json` — PR: Create → HOD → Purchase → GM (ทุกใบผ่าน GM),
    General PO: purchase → FC → GM, SR: Create → Store Approval (purchase) → Issue,
    AP Payment (`ap_payment`) และ Journal Voucher (`gl_jv`, เฉพาะใบ manual): Create (admin, budget) → Accounting Approval (budget) —

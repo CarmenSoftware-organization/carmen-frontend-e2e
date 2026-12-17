@@ -15,7 +15,10 @@ import { createDoc, transition, why } from "./transition";
 import { localDate } from "../period";
 import { TEST_BUS } from "../../../tests/test-users";
 
-const STOREMANAGER = "carmensoftware.dev+storemanager@gmail.com";
+// Stock-ins are posted by purchase: its role is the one holding the stock_in permissions on the TEST BUs
+// (storemanager is "Approval" — no stock_in key, so its commit is refused once the gateway checks it).
+// purchase เป็นคนลงใบรับเข้า — role เดียวใน TEST BU ที่ถือสิทธิ์ stock_in
+const PURCHASE = "carmensoftware.dev+purchase@gmail.com";
 // Same defaults the FE form starts from (routes/system-admin/interface/pos/pos-simphony-form.tsx).
 const EMPTY_SIMPHONY = {
   sftp_host: "", sftp_port: 22, sftp_username: "", sftp_password: "",
@@ -145,10 +148,10 @@ export async function seedPos(sessions: Sessions, cfg: ResetConfig, ctx: SeedCon
   }
 
   // 3. Committed opening stock, dated the first day of the period.
-  const store = await sessions.client(STOREMANAGER);
+  const purchase = await sessions.client(PURCHASE);
   const base = `/api/${bu}/stock-ins`;
   for (const si of plan.stockIns) {
-    const created = await createDoc(store, base, {
+    const created = await createDoc(purchase, base, {
       adjustment_type_id: ctx.adjustmentTypeId,
       location_id: si.locationId,
       si_date: isoDay(si.siDate),
@@ -163,7 +166,7 @@ export async function seedPos(sessions: Sessions, cfg: ResetConfig, ctx: SeedCon
       ledger.record(si.row, null, false, reason);
       continue;
     }
-    const committed = await transition(store, `${base}/${created.id}`, "commit", (v) => ({ doc_version: v }));
+    const committed = await transition(purchase, `${base}/${created.id}`, "commit", (v) => ({ doc_version: v }));
     if (committed.ok) {
       result.created++;
       ledger.record(si.row, created.no ?? created.id, true);
