@@ -2,15 +2,15 @@
 
 **Generated file — do not edit.** Run `bun audit:coverage` to refresh.
 
-Parsed from the frontend router (`routes/router.tsx`): **206 routes** across **127 modules**.
+Parsed from the frontend router (`routes/router.tsx`): **221 routes** across **132 modules**.
 
 > **What `spec` means here:** a spec names the module's URL, in its own file or in a page object it imports. A spec that reaches a route only by *clicking* — never by `goto()` — is invisible to this matcher, so the route reads as uncovered. `/procurement/purchase-request/from-template` is the known case: `302-pr-creator-journey` drives it through `selectFirstTemplate()`, which clicks a card. Check the spec before concluding a gap is real.
 
 | Status | Meaning | Modules |
 | --- | --- | --- |
 | ✅ spec | an automated Playwright spec drives this module | 57 |
-| 📄 catalog | a hand-authored test-case catalog documents it, no spec yet | 39 |
-| ❌ none | neither — this is the coverage gap | 31 |
+| 📄 catalog | a hand-authored test-case catalog documents it, no spec yet | 38 |
+| ❌ none | neither — this is the coverage gap | 37 |
 
 ## *
 
@@ -23,12 +23,14 @@ Parsed from the frontend router (`routes/router.tsx`): **206 routes** across **1
 | Module | Routes | Spec | Catalog | Status |
 | --- | --- | --- | --- | --- |
 | `/accounts-payable` | 3 | `801-ap-invoice.spec.ts`<br>`802-ap-doc-types.spec.ts`<br>`803-ap-payment.spec.ts`<br>`804-ap-payment-approvals.spec.ts`<br>_+1 more_ | — | ✅ spec |
+| `/accounts-payable/close-period` | 1 | — | — | ❌ none |
 
 ## accounts-receivable
 
 | Module | Routes | Spec | Catalog | Status |
 | --- | --- | --- | --- | --- |
 | `/accounts-receivable` | 2 | — | — | ❌ none |
+| `/accounts-receivable/close-period` | 1 | — | — | ❌ none |
 | `/accounts-receivable/contract` | 1 _(redirect → `/accounts-receivable/profile`)_ | — | — | ❌ none |
 | `/accounts-receivable/preview` | 1 _(redirect → `/accounts-receivable`)_ | — | — | ❌ none |
 | `/accounts-receivable/preview/contracts` | 1 _(redirect → `/accounts-receivable/contract`)_ | — | — | ❌ none |
@@ -40,9 +42,8 @@ Parsed from the frontend router (`routes/router.tsx`): **206 routes** across **1
 
 | Module | Routes | Spec | Catalog | Status |
 | --- | --- | --- | --- | --- |
-| `/asset` | 1 | — | — | ❌ none |
-| `/asset/disposal` | 2 | — | — | ❌ none |
-| `/asset/register` | 2 | — | — | ❌ none |
+| `/asset` | 9 | — | — | ❌ none |
+| `/asset/close-period` | 1 | — | — | ❌ none |
 
 ## Config (master data)
 
@@ -53,6 +54,8 @@ Parsed from the frontend router (`routes/router.tsx`): **206 routes** across **1
 | `/config/account-mapping` | 1 _(redirect → `/config/chart-of-account-mapping`)_ | `081-chart-of-account-mapping.spec.ts` | — | ✅ spec |
 | `/config/adjustment-type` | 1 | `031-adjustment-type.spec.ts` | — | ✅ spec |
 | `/config/asset-category` | 1 | — | — | ❌ none |
+| `/config/asset-department` | 1 | — | — | ❌ none |
+| `/config/asset-location` | 1 | — | — | ❌ none |
 | `/config/bank-account` | 1 | — | — | ❌ none |
 | `/config/business-type` | 1 | `029-business-type.spec.ts` | — | ✅ spec |
 | `/config/chart-of-account-mapping` | 1 | `081-chart-of-account-mapping.spec.ts` | — | ✅ spec |
@@ -67,7 +70,7 @@ Parsed from the frontend router (`routes/router.tsx`): **206 routes** across **1
 | `/config/dimension` | 1 | — | — | ❌ none |
 | `/config/exchange-rate` | 1 | `041-exchange-rate.spec.ts` | — | ✅ spec |
 | `/config/extra-cost` | 1 | `030-extra-cost.spec.ts` | — | ✅ spec |
-| `/config/gl-period` | 1 | — | — | ❌ none |
+| `/config/gl-period` | 1 _(redirect → `/system-admin/period`)_ | — | — | ❌ none |
 | `/config/jv-prefix` | 1 | — | — | ❌ none |
 | `/config/location` | 3 | `080-location.spec.ts` | — | ✅ spec |
 | `/config/payment-type` | 1 | — | — | ❌ none |
@@ -107,6 +110,8 @@ Parsed from the frontend router (`routes/router.tsx`): **206 routes** across **1
 | Module | Routes | Spec | Catalog | Status |
 | --- | --- | --- | --- | --- |
 | `/general-ledger` | 6 | `820-accounting-settings.spec.ts` | — | ✅ spec |
+| `/general-ledger/budget` | 3 | — | — | ❌ none |
+| `/general-ledger/close-period` | 1 | — | — | ❌ none |
 | `/general-ledger/financial-reports` | 2 | — | — | ❌ none |
 | `/general-ledger/journal-voucher` | 2 | `810-journal-voucher.spec.ts` | — | ✅ spec |
 | `/general-ledger/settings` | 1 | `820-accounting-settings.spec.ts` | — | ✅ spec |
@@ -252,15 +257,15 @@ Parsed from the frontend router (`routes/router.tsx`): **206 routes** across **1
 | `/system-admin/email-template` | 1 | — | `1117-email-template.md` | 📄 catalog |
 | `/system-admin/interface` | 2 | — | `1118-interface.md` | 📄 catalog |
 | `/system-admin/interface/accounting/external` | 1 _(redirect → `/system-admin/interface/export/external`)_ | — | — | ❌ none |
-| `/system-admin/inventory-period` | 1 | — | `1105-system-period.md` | 📄 catalog |
+| `/system-admin/inventory-period` | 1 _(redirect → `/system-admin/period?tab=inventory`)_ | — | `1105-system-period.md` | 📄 catalog |
 | `/system-admin/notification-template` | 3 | — | `1104-notification-template.md` | 📄 catalog |
-| `/system-admin/period` | 1 _(redirect → `/system-admin/inventory-period`)_ | — | `1105-system-period.md` | 📄 catalog |
+| `/system-admin/period` | 1 | — | — | ❌ none |
 | `/system-admin/role` | 3 | — | `1101-role.md` | 📄 catalog |
 | `/system-admin/running-code` | 1 | — | `1110-running-code.md` | 📄 catalog |
 | `/system-admin/storage` | 1 _(redirect → `/system-admin/document`)_ | — | `1107-document.md` | 📄 catalog |
 | `/system-admin/user` | 2 | `910-period-close-prestep.spec.ts` | `1102-user.md` | ✅ spec |
 | `/system-admin/user-activity` | 1 | — | `1106-user-activity.md` | 📄 catalog |
-| `/system-admin/workflow` | 11 | — | `1103-workflow.md` | 📄 catalog |
+| `/system-admin/workflow` | 13 | — | `1103-workflow.md` | 📄 catalog |
 
 ## terms
 
