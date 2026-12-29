@@ -438,7 +438,7 @@ fcTest.describe("PR Template — Delete — Permission denial", () => {
       annotation: [
         { type: "preconditions", description: "Login เป็น FC (view อย่างเดียว); มี template ของ test ที่สร้างโดย Purchase" },
         { type: "steps", description: "1. เปิดหน้า detail ของ template\n2. ดูปุ่ม Delete และคลิกมัน" },
-        { type: "expected", description: "ปุ่ม Delete ถูกปิดใช้งาน (aria-disabled) และคลิกแล้วไม่มี dialog ยืนยันการลบ; template ยังอยู่ใน backend" },
+        { type: "expected", description: "ปุ่ม Delete ถูกปิดใช้งาน (aria-disabled) และคลิกแล้วขึ้น dialog แจ้งว่าไม่มีสิทธิ์ ไม่ใช่ dialog ยืนยันการลบ; backend ตอบ 403 และ template ยังอยู่" },
         { type: "priority", description: "High" },
         { type: "testType", description: "Authorization" },
       ],
@@ -450,9 +450,12 @@ fcTest.describe("PR Template — Delete — Permission denial", () => {
       const del = page.getByRole("button", { name: "Delete", exact: true });
       await expect(del).toHaveAttribute("aria-disabled", "true");
       await del.click({ force: true });
-      // bug site: aria-disabled is only styling - the click still opens the confirm dialog (prt-form onDelete has no permission guard)
-      fcTest.fail(true, "suspected bug: view-only FC can still open the Delete confirm dialog on a template (Delete button is aria-disabled but its click is not guarded in prt-form.tsx); gateway DELETE has no permission check either");
-      await expect(page.getByRole("alertdialog")).toHaveCount(0);
+      // The click explains the missing permission; it must never offer the delete confirmation.
+      const dialog = page.getByRole("alertdialog");
+      await expect(dialog).toContainText(/permission/i);
+      await expect(dialog.getByRole("button", { name: /^delete$/i })).toHaveCount(0);
+      const res = await buSend("FC", "DELETE", `/purchase-request-templates/${t.id}`);
+      expect(res.status, "the backend let a view-only user delete a template").toBe(403);
       expect((await getTemplate(t.id)).status).toBe(200);
     },
   );
