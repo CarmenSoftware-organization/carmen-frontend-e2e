@@ -182,7 +182,6 @@ requestorTest.describe("7b — Edit Returned PR", () => {
       const detailUrl = page.url();
       await pr.enterEditMode();
       await pr.editLineItem(0, { quantity: 7 });
-      requestorTest.fail(true, "suspected bug: PR detail save returns 400 when a line carries both pricelist_detail_id:null and is_tax_included (message \"Unknown argument `product_id`\" on update, \"Argument `is_tax_included` is missing\" on add) - FE main payload (FE 76ec45e4 adds is_tax_included) vs dev BE f529576a9; bisected by replaying PATCH .../save: dropping either key makes it 200");
       await pr.saveEditMode();
       await expect(page).toHaveURL(detailUrl);
       await expect(page.locator("main")).toContainText(/7\.00/);
@@ -208,7 +207,6 @@ requestorTest.describe("7b — Edit Returned PR", () => {
       await pr.enterEditMode();
       await expect(pr.requestedQtyInputs()).toHaveCount(1);
       await pr.addLineItem({ product: "Added in Returned", quantity: 2, uom: "ea", unitPrice: 75 });
-      requestorTest.fail(true, "suspected bug: PR detail save returns 400 when a line carries both pricelist_detail_id:null and is_tax_included (message \"Unknown argument `product_id`\" on update, \"Argument `is_tax_included` is missing\" on add) - FE main payload (FE 76ec45e4 adds is_tax_included) vs dev BE f529576a9; bisected by replaying PATCH .../save: dropping either key makes it 200");
       await pr.saveEditMode();
       await expect(page).toHaveURL(detailUrl);
       await expect(pr.requestedQtyInputs().or(page.locator("tbody tr").filter({ hasText: /\d/ }))).not.toHaveCount(0);

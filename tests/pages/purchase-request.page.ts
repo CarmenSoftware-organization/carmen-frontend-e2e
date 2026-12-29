@@ -315,7 +315,8 @@ export class PurchaseRequestPage extends BasePage {
     await expect(this.descriptionInput(), "PR create form (#pr-description) did not render").toBeVisible({
       timeout: 15_000,
     });
-    const trigger = this.page.getByRole("combobox").first();
+    // Inside <main>: the sidebar's "Find menu..." box is a combobox too and comes first.
+    const trigger = this.page.getByRole("main").getByRole("combobox").first();
     return await this.pickFirstInCombobox(trigger);
   }
 
@@ -370,7 +371,7 @@ export class PurchaseRequestPage extends BasePage {
     // adds comboboxes of its own.
     // Only pick it when none is chosen yet: a second line item must not re-open the
     // workflow combobox (the first combobox on the form) and change the choice.
-    const workflow = this.page.getByRole("combobox").first();
+    const workflow = this.page.getByRole("main").getByRole("combobox").first();
     await workflow.waitFor({ state: "visible", timeout: 10_000 });
     if (/select workflow/i.test((await workflow.textContent()) ?? "")) {
       if (!(await this.selectFirstWorkflow())) {
@@ -651,7 +652,7 @@ export class PurchaseRequestPage extends BasePage {
   }
 
   templateCards(): Locator {
-    return this.page.getByRole("button").filter({ hasText: /item\(s\)/i });
+    return this.page.getByRole("button").filter({ hasText: /\d+\s*items?/i });
   }
 
   templatePickerEmpty(): Locator {

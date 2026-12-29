@@ -168,11 +168,6 @@ fcTest.describe("PR Template — Create — Permission denial", () => {
       await tpl.gotoList();
       const add = page.getByRole("button", { name: "Add Purchase Request Template" });
       await expect(add).toBeVisible();
-      // The bug sites are the two assertions below (FE Add not gated like PR/PO, BE POST not permission-checked).
-      fcTest.fail(
-        true,
-        "suspected bug: view-only FC can create PR templates - FE Add button is enabled (prt list does not pass addDisabled like PR/PO) and gateway POST /purchase-request-templates has no permission check (201, template created)",
-      );
       await expect(add).toHaveAttribute("aria-disabled", "true");
       const res = await buSend("FC", "POST", "/purchase-request-templates", { name: nm("fc-create") });
       expect(res.status).toBe(403);
@@ -230,7 +225,8 @@ purchaseTest.describe("PR Template — View Detail", () => {
       const tpl = new PRTemplatePage(page);
       await tpl.gotoDetail("00000000-0000-4000-8000-000000000000");
       await expect(page.getByText("Something went wrong").first()).toBeVisible({ timeout: 15_000 });
-      await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+      // Not found is final, so the page offers a way back instead of a retry.
+      await expect(page.getByRole("main").getByRole("link", { name: "Back to list" })).toBeVisible();
       await expect(page.getByRole("button", { name: "Edit", exact: true })).toHaveCount(0);
       await expect(page.getByRole("button", { name: "Delete", exact: true })).toHaveCount(0);
     },
