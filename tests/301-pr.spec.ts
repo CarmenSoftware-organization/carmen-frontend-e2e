@@ -8,6 +8,7 @@ import { ensureActiveBu, getBusinessUnits, defaultBu } from "./helpers/bu";
 import { BuSwitcherPage } from "./pages/bu-switcher.page";
 import { openRecordFromRow, recordRows } from "./helpers/list-row";
 import { approveOpenPR, approveAsHOD, bulkApprove, bulkReject, gotoPRDetail, openSendBackDialog, enterApproverEditMode, splitFirstItem, submitPRAsRequestor } from "./pages/pr-approver.helpers";
+import { createDraftPR } from "./pages/pr-creator.helpers";
 import { expectActionUnavailable } from "./helpers/unavailable";
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -292,11 +293,6 @@ requestorTest.describe("PR — Edit", () => {
       await pr.enterEditMode();
       await expect(pr.descriptionInput()).toBeVisible({ timeout: 10_000 });
       await pr.descriptionInput().fill("edited by E2E");
-      // Pinned suspected bug (cluster: BE, same as the 302 draft-edit case): saving the seeded Draft makes
-      // PATCH /purchase-requests/<id> answer 400 {"message":"Unknown argument `product_id`. Did you
-      // mean `product_code`?"} — the update path of `details` rejects the payload FE mapItemToPayload
-      // builds. Measured 2026-11-21 on dev API v4.0.13-build.20261112. Flips red once accepted.
-      requestorTest.fail(true, "suspected bug: PATCH of a seeded Draft -> 400 'Unknown argument product_id' (BE details update path) - bisected by replaying PATCH .../save: a line carrying BOTH pricelist_detail_id:null AND is_tax_included fails, dropping either key gives 200; FE 76ec45e4 (2026-11-09) added is_tax_included to the payload, BE schema 1ac85b1ae (2026-11-09) has the column and dev runs build f529576a9 (2026-11-13), so this is not a not-yet-deployed change");
       await pr.saveEditMode();
     },
   );
@@ -370,10 +366,9 @@ requestorTest.describe("PR — Submit — Requestor flows", () => {
     },
     async ({ page }) => {
       const pr = new PurchaseRequestPage(page);
-      await pr.gotoAllDocuments();
-      const draftRow = pr.rowWithStatus(/draft/i).first();
-      await expect(draftRow, "No draft PR available for submission in this environment — seed it via `bun run data:reset --yes`").toBeVisible({ timeout: 10_000 });
-      await openRecordFromRow(draftRow);
+      // Own draft: the newest shared one may be a deliberately invalid PR left by another case.
+      const created = await createDraftPR(page, { items: 1 });
+      await gotoPRDetail(page, created.ref);
       await pr.submitButton().click({ timeout: 10_000 });
       // Submitting opens a confirm dialog ("Submit Purchase Request — This will
       // submit the PR for approval. Are you sure?") whose button is labelled
@@ -535,7 +530,7 @@ requestorTest.describe("PR — View — Requestor", () => {
     },
     async ({ page }) => {
       const pr = new PurchaseRequestPage(page);
-      await pr.gotoList();
+      await pr.gotoAllDocuments();
       const pendingRow = page.getByRole("row").filter({ hasText: /PR\d{6,}/ }).first();
       await expect(pendingRow, "No pending PR available in this environment — seed it via `bun run data:reset --yes`").toBeVisible({ timeout: 10_000 });
       await openRecordFromRow(pendingRow);
@@ -1697,13 +1692,16 @@ purchaseTest.describe("PR — Submit after vendor allocation", () => {
     },
     async ({ page, browser }) => {
       // Own PR at the Purchase stage (the shared first row of the queue changes as other cases price their PRs).
-      const { pr } = await openAtPurchaseStage(page, browser);
+      const { pr, id } = await openAtPurchaseStage(page, browser);
       await pr.bulkApproveInEditMode().click({ timeout: 10_000 });
-      await pr.saveDraftButton().click({ timeout: 10_000 });
+      // The line is refused on the spot: the empty vendor turns invalid and the PR stays at Purchase.
       await expect(
-        page.locator('[data-sonner-toast]').filter({ hasText: /fields aren't filled in correctly|still incomplete|missing|required/i }).first(),
+        pr.expandedPanel().getByRole("button", { name: /select vendor/i }).first(),
         "approving a purchase-stage PR without a complete vendor/price was not refused",
-      ).toBeVisible({ timeout: 10_000 });
+      ).toHaveAttribute("aria-invalid", "true", { timeout: 10_000 });
+      const doc = await prDoc(id);
+      expect(doc.pr_status).toBe("in_progress");
+      expect(doc.workflow_current_stage, "PR left the Purchase stage without a vendor").toBe("Purchase");
     },
   );
 
@@ -1954,7 +1952,7 @@ requestorTest.describe("PR — Reject by Purchase Staff — Permission denial", 
     },
     async ({ page }) => {
       const pr = new PurchaseRequestPage(page);
-      await pr.gotoList();
+      await pr.gotoAllDocuments();
       const row = page.getByRole("row").filter({ hasText: /PR\d{6,}/ }).first();
       await expect(row, "required record/element missing — seed it via `bun run data:reset --yes`").toBeVisible({ timeout: 10_000 });
       await openRecordFromRow(row);

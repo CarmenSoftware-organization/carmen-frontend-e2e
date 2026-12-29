@@ -143,7 +143,7 @@ export class PriceListTemplatePage extends BasePage {
   }
 
   currencySelect(): Locator {
-    return this.page.getByRole("combobox").first();
+    return this.page.getByRole("main").getByRole("combobox").first();
   }
 
   /** Open the required currency Select and pick the first available option. */

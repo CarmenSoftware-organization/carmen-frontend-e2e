@@ -461,14 +461,13 @@ purchaseTest.describe("Step 3 — PO Detail", () => {
       const po = new PurchaseOrderPage(page);
       const created = await submitPOAsPurchaser(browser);
       await gotoPODetail(page, created.ref);
-      // The PO detail has no Details/Quantity/Pricing tab panel (grep of FE
-      // routes/procurement/purchase-order: no Tabs); item rows expand inline via the
+      // The PO detail has Items and Budgets tabs; item rows expand inline via the
       // "Expand all" / "Collapse all" toggle (po-item-fields.tsx).
       const expand = page.getByRole("button", { name: /expand all/i });
       await expect(expand).toBeVisible({ timeout: 15_000 });
       await expand.click();
       await expect(page.getByRole("button", { name: /collapse all/i })).toBeVisible({ timeout: 5_000 });
-      await expect(po.tabItems()).toHaveCount(0);
+      await expect(po.tabItems(), "expanding rows left the Items tab").toHaveAttribute("aria-selected", "true");
     },
   );
 

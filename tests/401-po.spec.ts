@@ -455,9 +455,6 @@ purchaseTest.describe("PO — Send to Vendor", () => {
       await expect(page.getByRole("button", { name: /^comment/i }).first()).toBeVisible({ timeout: 15_000 });
       await expect(po.sendToVendorButton()).toHaveCount(0);
       await expect(po.closePOButton()).toHaveCount(0);
-      // PO_STATUS_CONFIG has no "voided" (constant/purchase-order.ts) so po-header.tsx renders no chip for it, while the
-      // list falls back to the raw status (use-po-table.tsx) - list shows Voided, detail header shows nothing.
-      purchaseTest.fail(true, "suspected bug: a voided PO's detail header shows no 'Voided' status chip (PO_STATUS_CONFIG lacks voided; po-header.tsx renders the chip only for configured statuses)");
       await expect(po.headerStatus()).toHaveText(/voided/i, { timeout: 10_000 });
     },
   );
@@ -572,7 +569,8 @@ purchaseTest.describe("PO — Dashboard", () => {
       const rows = page.locator("tbody tr").filter({ hasText: /PO\d{6,}|DRAFT-\d{8}/ });
       await expect(rows.first(), "no PO in TEST BU — run `bun run data:reset --yes`").toBeVisible({ timeout: 10_000 });
       const n = await rows.count();
-      await expect(page.locator("tbody [data-slot='status-chip']")).toHaveCount(n);
+      // A PO that was sent back carries a second chip, so check rows, not the number of chips.
+      await expect(rows.filter({ hasNot: page.locator("[data-slot='status-chip']") }), "PO rows without a status chip").toHaveCount(0);
       await expect(page.getByText(new RegExp(`Showing\\s+1.\\s*${n}\\s+of\\s+\\d+`, "i")).first()).toBeVisible();
     },
   );
